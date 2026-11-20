@@ -3,7 +3,7 @@
 The public website for the United Congregation of Yisra'Yah, a temple replacing its Google Site with a custom build. It carries complete service and Holy Day materials that members can rely on from a phone, even with no internet, and leaves room for the private and administrative features planned for later phases.
 
 **Build approach:** Tracer Bullet (prove the whole thread works with one real narrow path, then thicken it one segment at a time).
-**Workflow:** Beta (after `/develop`, `/check verify` on the real app, then `/test`).
+**Workflow:** GA (after `/develop`, `/check verify`, `/test`, then a fresh model `/check review` and `/document`).
 
 _These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit: if you already know how to build a feature, use `/develop` and skip `/architect`. You decide when a feature is `done`._
 
