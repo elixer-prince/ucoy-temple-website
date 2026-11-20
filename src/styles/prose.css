@@ -22,7 +22,7 @@
 }
 
 .prose :where(h1, h2, h3, h4) {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   line-height: var(--heading-line-height);
   color: var(--color-text);
   margin-top: var(--space-l);
@@ -118,13 +118,13 @@
 
 /* Hebrew phrase inside English text. */
 .prose span[dir='auto'] {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   unicode-bidi: plaintext;
 }
 
 /* Hebrew passage: full right to left block. */
 .prose [lang='he'][dir='rtl'] {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   direction: rtl;
   text-align: start;
   quotes: '\05F4' '\05F4' '\05F4' '\05F4';

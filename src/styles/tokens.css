@@ -102,7 +102,7 @@
 
   /* ---- Text family ---- */
   --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
   --text-body: 1.0625rem;
   --text-small: 0.875rem;
   --text-caption: 0.9375rem;

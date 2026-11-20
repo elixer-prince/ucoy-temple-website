@@ -60,7 +60,7 @@ body {
 
 :where(h1, h2, h3, h4, h5, h6) {
   margin: 0 0 var(--space-s) 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: var(--heading-line-height);
   color: var(--color-text);
