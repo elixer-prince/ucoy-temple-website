@@ -8,7 +8,7 @@ order: 14
 
 ## Portion Outline
 
-### TORAH
+**TORAH**
 
 Shemoth 6:14 | The genealogy of Mosheh and Aaron
 
@@ -30,7 +30,7 @@ Shemoth 9:8 The Sixth Plague: | Boils
 
 Shemoth 9:13 The Seventh Plague: | Thunder and Hail
 
-### PROPHETS
+**PROPHETS**
 
 Eze 28:25 | Future Berakah Blessing for Yisra'Yah
 
@@ -40,7 +40,7 @@ Eze 29:17 | Babylonia Will Plunder Mitsrayim
 
 ## Portion Summary
 
-The second reading from the book of Shemoth and fourteenth reading from the Torah is named Va'era ( נ"א ), which means "And I appeared." The title comes from the first words of the second verse of the reading, which says, "And I appeared to Avraham, Yitzchaq, and Ya'aqov, as The Almighty" (Shemoth 6:3). The portion begins with four expressions of redemption whereby Yahweh promises to bring
+The second reading from the book of Shemoth and fourteenth reading from the Torah is named Va'era ( <span dir="auto">נ</span>"<span dir="auto">א</span> ), which means "And I appeared." The title comes from the first words of the second verse of the reading, which says, "And I appeared to Avraham, Yitzchaq, and Ya'aqov, as The Almighty" (Shemoth 6:3). The portion begins with four expressions of redemption whereby Yahweh promises to bring
 
 Yisra'Yah out of the Mitsrayim bondage. The narrative progresses to tell the story of the first seven of the ten plagues that Yahweh unleashed on Mitsrayim.
 

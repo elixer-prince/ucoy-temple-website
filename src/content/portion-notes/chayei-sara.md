@@ -8,7 +8,7 @@ order: 5
 
 ## Portion Outline
 
-### TORAH
+**TORAH**
 
 Bereshit Genesis 23:1 | Sarai (Sarah's) Death and Burial
 
@@ -20,7 +20,7 @@ Bereshit Genesis 25:7 | The Death of Abraham
 
 Bereshit Genesis 25:12 | Ishmael's Descendants
 
-### PROPHETS
+**PROPHETS**
 
 1 Kings 1:1 | The Struggle for the Succession
 
@@ -28,7 +28,7 @@ Bereshit Genesis 25:12 | Ishmael's Descendants
 
 ## Portion Summary
 
-The fifth reading from the book of Bereshit is named Chayei Sarai ( חַיֵּי שָׂרָה ). It means "Sarai lived," because the narrative begins with the words "Now Sarai lived one hundred and twenty-seven years" (Bereshit 23:1). This portion of the Torah is filled with romance and sorrow. It tells the story of how Abraham אברהם mourned his wife after her passing, and how he procured a wife for his ben (son) (Yitchaq). At the end of this portion, Abraham is laid to rest beside his beloved wife.
+The fifth reading from the book of Bereshit is named Chayei Sarai ( <span dir="auto">חַיֵּי</span> <span dir="auto">שָׂרָה</span> ). It means "Sarai lived," because the narrative begins with the words "Now Sarai lived one hundred and twenty-seven years" (Bereshit 23:1). This portion of the Torah is filled with romance and sorrow. It tells the story of how Abraham <span dir="auto">אברהם</span> mourned his wife after her passing, and how he procured a wife for his ben (son) (Yitchaq). At the end of this portion, Abraham is laid to rest beside his beloved wife.
 
 ## Portion Commentary
 
@@ -142,7 +142,7 @@ Now this is the genealogy of Ishmael, Abraham's ben, whom Hagar the Egyptian, Sa
 
 ## Prophets Commentary
 
-### The Struggle for the Succession (Melakim Aleph 1:1-4) Melek Dawid's weak condition.
+#### The Struggle for the Succession (Melakim Aleph 1:1-4) Melek Dawid's weak condition.
 
 King Dawid was old, advanced in years: This was the twilight of a reign. Dawid is now so old that he can't even keep himself warm, much less rule the nation.
 Dawid was about 70 at this time. He seems even older than his years; but for Dawid, it wasn't just the years - it was the mileage. He seemed to live the lives of four or five men in his lifetime.
@@ -152,7 +152,7 @@ It was proper because Dawid almost certainly made this young woman his concubine
 Therefore they chose someone eligible for marriage or concubinage (a virgin), and a lovely young woman. "Whose beauty might engage his affections, and refresh his Ruach, and invite him to those embraces which might communicate some of her natural heat to him, as was designed.
 Abishag the Shunammite: From ancient times, many have wanted to associate this beautiful young woman with the Shulamite addressed in the Song of Shelomoh (Song of Song of Shelomoh 6:13 and throughout). "According to the theory, as she ministered to Dawid, she became romantically involved with his ben Shelomoh and was later the subject of his love poem.
 
-### The Accession of Shelomoh
+#### The Accession of Shelomoh
 
 Exalted himself: Shemu'el Bet 3:2-5 describes the bens of Dawid and lists Adonijah as the fourth ben. We know that two of the three ben's older than Adonijah are dead (Amnon and Absalom), and we suspect that the other older ben (Chileab) either also died or was unfit to rule because he is never mentioned after Shemu'el Bet 3:3. As the oldest living ben of Dawid, by many customs Adonijah would be considered the heir to the throne. But the throne of Yisra'Yah was not left only to the rules of hereditary succession; Yahweh determined the next melek (king).
 Adonijah violated a basic principle in the Scriptures - that we should let Yahweh exalt us and not exalt ourselves.
@@ -211,7 +211,7 @@ Abraham's servant Eliezer was sent to find a wife for (Yitzchaq). He prayed that
 This teaches that Yahweh appoints each person's a spouse. Some people call this appointed person a soul mate. How do you know when you have found your soul mate? And what exactly is a soul mate?
 The idea is that each individual has one other person, somewhere out there, who is his or her preordained, perfect match. A person's soul mate is the ideal complement to fulfill his or her physical, spiritual and psychological needs. Soul mates are like two halves of the same soul, and if you marry the wrong person, you will never be truly happy because you missed your soul mate. This is not a Scriptural idea. The search for a soul mate sounds romantic, but how do you know if the one you are with is really your soul mate? Isn't it possible that you missed your true soul mate, or might still encounter him or her? What if you were married previously and are now on your second marriage? Was your first spouse your soul mate, or is this one the true soul mate? The soul-mate concept is a foolish idea that ultimately discourages people from getting married because they fear that their prospective match might not be their soul mate. For people already married, the soul-mate concept can lead to discontentment and uncertainty.
 
-The soul-mate idea does exist in Yahudim. It was probably born from a misunderstanding of the Yahudim concept of soul mate. Among Yiddish-speaking Jews, the term for soul mate is bashert (שאָרט). Bashert is a Yiddish word that means "destiny." A person's ideal spouse is called his or her "destined one." How is this different from the romantic soul-mate concept? You cannot seek your destined one, because you will not know if you are destined to be together until you marry each other. Once you are married, destiny has been fulfilled and proven your soul mate. In other words, your spouse is your destined one. The person you are married to is the person Yahweh has ordained for you. If he or she was not, you would not be married.
+The soul-mate idea does exist in Yahudim. It was probably born from a misunderstanding of the Yahudim concept of soul mate. Among Yiddish-speaking Jews, the term for soul mate is bashert (<span dir="auto">שאָרט</span>). Bashert is a Yiddish word that means "destiny." A person's ideal spouse is called his or her "destined one." How is this different from the romantic soul-mate concept? You cannot seek your destined one, because you will not know if you are destined to be together until you marry each other. Once you are married, destiny has been fulfilled and proven your soul mate. In other words, your spouse is your destined one. The person you are married to is the person Yahweh has ordained for you. If he or she was not, you would not be married.
 
 So don't waste time trying to find your soul mate. She/he does not exist and will not exist until you get married. Once you are married, you can be confident that your spouse is your true bashert.
 
@@ -219,8 +219,8 @@ Middot U'Mitzvot (Character and Deeds)
 
 The Matchmaker
 
-In Hebrew, a match between a man and a woman is called a shidduch (שידוך). Finding a shidduch for someone else is considered to be a great mitzvah (tov deed). It is a responsibility that the whole Yahudim community takes seriously—after all, the future of the nation depends upon successful matches.
-Everyone remembers the matchmaker from the movie Fiddler on the Roof. A matchmaker is called a shadkan (שדכן). A person with a special talent for matchmaking is referred to as a shadkan, but it is not a field reserved exclusively for professionals. Everyone in a community is supposed to be keeping an eye out for potential matches. It is such a serious duty that even the great rabbis are known for keeping notes concerning potential mates for the purpose of making matches. It may be true that opposites attract, but they don't stick together very well. A successful shadkan looks for mutual compatibility, He tries to match people on the basis of personality, disposition and character as well as watching for similar family backgrounds, values, social and economic standing. It's not an easy job, but it's an important one. The responsibility of making matches is so important and so difficult that the rabbis claimed that Yahweh Himself has been occupied with the matter ever since creation.
+In Hebrew, a match between a man and a woman is called a shidduch (<span dir="auto">שידוך</span>). Finding a shidduch for someone else is considered to be a great mitzvah (tov deed). It is a responsibility that the whole Yahudim community takes seriously—after all, the future of the nation depends upon successful matches.
+Everyone remembers the matchmaker from the movie Fiddler on the Roof. A matchmaker is called a shadkan (<span dir="auto">שדכן</span>). A person with a special talent for matchmaking is referred to as a shadkan, but it is not a field reserved exclusively for professionals. Everyone in a community is supposed to be keeping an eye out for potential matches. It is such a serious duty that even the great rabbis are known for keeping notes concerning potential mates for the purpose of making matches. It may be true that opposites attract, but they don't stick together very well. A successful shadkan looks for mutual compatibility, He tries to match people on the basis of personality, disposition and character as well as watching for similar family backgrounds, values, social and economic standing. It's not an easy job, but it's an important one. The responsibility of making matches is so important and so difficult that the rabbis claimed that Yahweh Himself has been occupied with the matter ever since creation.
 
-Next Week's Portion Toldot | תולדות | "Family history"
+Next Week's Portion Toldot | <span dir="auto">תולדות</span> | "Family history"
 Torah: Genesis 25:19-28:9 Prophet: Malachi 1:1-2:7

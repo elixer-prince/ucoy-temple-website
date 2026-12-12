@@ -133,13 +133,13 @@ describe('a commentary keeps the template the paper uses', () => {
     expect(headingsIn(name).includes(GOSPEL_HEADING)).toBe(gospel)
   })
 
-  it.each(files)('%s puts the Gospel section where the paper puts it', (name) => {
+  it.each(files)('%s places the Gospel section after Prophets and before the summary', (name) => {
     if (!headingsIn(name).includes(GOSPEL_HEADING)) return
     const headings = headingsIn(name)
     expect(headings.indexOf(GOSPEL_HEADING)).toBeGreaterThan(
-      headings.indexOf('Commentary: Prophets')
+      headings.indexOf('Prophets Commentary')
     )
-    expect(headings.indexOf(GOSPEL_HEADING)).toBeLessThan(headings.indexOf('Thought for the week'))
+    expect(headings.indexOf(GOSPEL_HEADING)).toBeLessThan(headings.indexOf('Commentary Summary'))
   })
 })
 
@@ -152,11 +152,11 @@ describe('a commentary is not tied to one week', () => {
     expect(body.trimStart().startsWith('##')).toBe(true)
   })
 
-  it.each(files)('%s names no scripture citation in its front matter', (name) => {
-    // The reading is computed, so a citation here could only ever be a hand
-    // copied one, and hand copied citations are what go stale.
+  it.each(files)('%s keeps computed scripture citations out of its front matter', (name) => {
+    // Torah and Prophets readings are computed. The Gospel is the one authored
+    // reference, so exclude it from the citations this guard rejects.
     const source = readFileSync(join(notesDir, name), 'utf-8')
-    const frontMatter = source.slice(0, source.indexOf('---', 3))
+    const frontMatter = source.slice(0, source.indexOf('---', 3)).replace(/^gospel:.*$/m, '')
     expect(frontMatter).not.toMatch(/\d+:\d+/)
   })
 

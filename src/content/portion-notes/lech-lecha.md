@@ -8,7 +8,7 @@ order: 3
 
 ## Portion Outline
 
-### TORAH
+**TORAH**
 
 Bereshit 12:1 | The call of Abram
 
@@ -26,7 +26,7 @@ Bereshit 16:1 | The Birth of Ishmael
 
 Bereshit 17:1 | The Sign of the Berit (Covenant)
 
-### PROPHETS
+**PROPHETS**
 
 Yeshayahu 40:1 | Yahweh's People Are Comforted
 
