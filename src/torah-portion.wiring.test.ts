@@ -194,6 +194,12 @@ describe('feature 24: the portion page keeps the same ground rules', () => {
     expect(portionPage).toContain('<span dir="auto">{portion.hebrewDateHe}</span>')
   })
 
+  it('keeps the transliterated portion heading in the text color', () => {
+    expect(portionPage).toMatch(
+      /\.portion-header h1 \[lang='he-Latn'\]\s*\{\s*color:\s*var\(--color-text\)/
+    )
+  })
+
   it('carries no direction rule, so prose.css keeps owning direction', () => {
     expect(portionPage).not.toMatch(/direction:\s*rtl/)
     expect(portionPage).not.toMatch(/text-align:\s*right/)
