@@ -7,16 +7,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <style>
-      .bg { fill: #000000; }
-      .accent { fill: #015da3; }
-      .gold { fill: #ffe010; }
-      .title { fill: #ffffff; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 72px; font-weight: 600; }
-      .subtitle { fill: #a5a5a5; font-family: 'Roboto', system-ui, sans-serif; font-size: 32px; }
-      .hebrew { fill: #ffffff; font-family: 'Roboto', system-ui, sans-serif; font-size: 48px; }
+      .bg {
+        fill: #1a1a1a;
+      }
+      .accent {
+        fill: #015da3;
+      }
+      .gold {
+        fill: #ffe010;
+      }
+      .title {
+        fill: #ffffff;
+        font-family: 'Oswald', 'Arial Narrow', sans-serif;
+        font-size: 72px;
+        font-weight: 600;
+      }
+      .subtitle {
+        fill: #d6d6d6;
+        font-family: 'Roboto', system-ui, sans-serif;
+        font-size: 32px;
+      }
+      .hebrew {
+        fill: #ffffff;
+        font-family: 'Roboto', system-ui, sans-serif;
+        font-size: 48px;
+      }
     </style>
   </defs>
 
-  <!-- Background: black, matching the sidebar and dark mode canvas -->
+  <!-- Background: charcoal, matching the sidebar surface role -->
   <rect class="bg" width="1200" height="630" />
 
   <!-- Accent bar: Kosher Blue, left edge -->

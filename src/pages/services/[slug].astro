@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content'
 import { getCollection, render } from 'astro:content'
 import Layout from '@layouts/Layout.astro'
+import Banner from '@components/Banner.astro'
 import VideoPlayer from '@components/Video.astro'
 
 interface Props {
@@ -25,23 +26,21 @@ export async function getStaticPaths() {
 }
 
 const { service } = Astro.props
+const serviceWhen = [service.data.day, service.data.time].filter(Boolean).join(' · ')
 // The front-matter title is the page's only h1; the body's own headings start
 // at `##`, so the heading order stays intact (spec 0003, Page body rules).
 const { Content } = await render(service)
 ---
 
 <Layout title={service.data.title} description={service.data.description}>
+  <Banner slot="banner" title={service.data.title} description={serviceWhen} />
   <div class="prose">
     <article class="service">
-      <header class="service-header">
-        <h1>{service.data.title}</h1>
-        {(service.data.day || service.data.time) && (
-          <p class="service-when text-muted">
-            {[service.data.day, service.data.time].filter(Boolean).join(' · ')}
-          </p>
-        )}
-        {service.data.description && <p class="lead">{service.data.description}</p>}
-      </header>
+      {service.data.description && (
+        <header class="service-header">
+          <p class="lead">{service.data.description}</p>
+        </header>
+      )}
 
       <!-- The site's own player is supplied here, so every service body uses
            one player and no content file repeats an import (spec 0003). -->
@@ -51,18 +50,23 @@ const { Content } = await render(service)
 </Layout>
 
 <style>
-  .service-header {
-    margin-bottom: var(--space-m);
+  .service {
+    max-width: var(--max-reading-width);
+    margin-inline: auto;
   }
 
-  .service-when {
-    font-size: var(--text-caption);
-    margin-bottom: var(--space-3xs);
+  .service-header {
+    margin-bottom: var(--space-l);
+    padding: var(--space-m);
+    border-inline-start: var(--border-width-heavy) solid var(--color-sidebar-marker);
+    border-block-end: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
   }
 
   .lead {
     font-size: var(--text-lead);
-    line-height: var(--body-line-height);
+    line-height: var(--heading-line-height);
     color: var(--color-text-muted);
+    margin-bottom: 0;
   }
 </style>

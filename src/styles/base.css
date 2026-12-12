@@ -64,6 +64,8 @@ body {
   font-weight: 700;
   line-height: var(--heading-line-height);
   color: var(--color-text);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
 }
 
 h1 {
@@ -159,9 +161,9 @@ caption {
 
 blockquote {
   margin: 0 0 var(--space-s) 0;
-  padding: var(--space-xs) var(--space-s);
-  border-inline-start: var(--border-width-heavy) solid var(--color-accent);
-  background: var(--color-surface);
+  padding: var(--space-m) var(--space-l);
+  border-inline-start: var(--border-width-heavy) solid var(--color-sidebar-marker);
+  background: var(--color-tint);
   color: var(--color-text);
   font-style: italic;
   line-height: var(--body-line-height);
@@ -212,9 +214,14 @@ blockquote p {
 }
 
 .field-error {
-  color: var(--color-accent);
+  color: var(--color-error);
   font-size: var(--text-small);
   font-weight: 600;
+}
+
+.field-input[aria-invalid='true'],
+.field-textarea[aria-invalid='true'] {
+  border-color: var(--color-error);
 }
 
 /* ---- Buttons (kept a class so public/offline.html can repeat it) ---- */
@@ -225,7 +232,8 @@ blockquote p {
   justify-content: center;
   min-height: var(--touch-target);
   padding: var(--space-2xs) var(--space-m);
-  border: none;
+  border: var(--border-width) solid var(--color-accent);
+  border-inline-start: var(--border-width-heavy) solid var(--color-sidebar-marker);
   border-radius: var(--radius);
   background: var(--color-accent);
   color: var(--color-on-accent);
@@ -239,8 +247,17 @@ blockquote p {
 
 .button:hover {
   background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  border-inline-start-color: var(--color-sidebar-marker);
   color: var(--color-on-accent);
   text-decoration: none;
+}
+
+.button:disabled {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
 }
 
 .button:focus-visible {

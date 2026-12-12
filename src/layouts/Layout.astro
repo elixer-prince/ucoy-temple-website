@@ -64,8 +64,8 @@ const hasBanner = Astro.slots.has('banner')
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Theme colour follows the canvas role in each mode. -->
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14151b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <meta name="color-scheme" content="light dark" />
 
     <!-- Open Graph: social preview when a link is shared (feature 15). -->
@@ -633,12 +633,7 @@ const hasBanner = Astro.slots.has('banner')
     position: fixed;
     inset: 0 auto 0 0;
     width: var(--sidebar-width);
-    /* Anchor to both viewport edges instead of a fixed height: on Firefox
-                                                                           mobile the search bar retracts when the page scrolls up and the
-                                                                           visual viewport grows, but `100dvh` can stay stuck at the smaller
-                                                                           size and leave a gap below the panel. Stretching between top and
-                                                                           bottom keeps the sidebar flush to the screen at every scroll
-                                                                           position, and overflow-y: auto still scrolls the panel contents. */
+    /* Stretch to viewport edges; fixed heights can leave a Firefox gap. */
     overflow-y: auto;
     overscroll-behavior: contain;
     z-index: 60;
@@ -682,7 +677,7 @@ const hasBanner = Astro.slots.has('banner')
     background: var(--color-sidebar-muted);
   }
   /* Pages with a banner: the shell padding and gap frame the content,
-     not the banner, so the photo reaches the shell edge with no gap.
+     not the banner, so the band reaches the shell edge with no gap.
      .content keeps its own padding, so only the banner spans edge to
      edge. The child combinator matches the slotted banner, and :global
      is needed because Astro scopes the banner class. */
@@ -695,21 +690,10 @@ const hasBanner = Astro.slots.has('banner')
     padding: 0 var(--space-s);
   }
 
-  /* No frame around a slotted banner: the photo reaches the shell edge
-     and the content below keeps its own top gap. */
+  /* No frame around a slotted banner; the content below keeps its own gap. */
   .page--with-banner {
     padding-left: 0;
     padding-right: 0;
-  }
-
-  /* With a banner the shell carries no side padding: the banner must
-       reach the edges of the content area with no frame around it.
-       The text below keeps its own spacing from .content. */
-  padding-left: 0;
-  padding-right: 0;
-  .page--with-banner > :global(.banner) {
-    margin-left: 0;
-    margin-right: 0;
   }
 
   /* Below the tablet width there is no sidebar offset, so the page
@@ -789,9 +773,7 @@ const hasBanner = Astro.slots.has('banner')
       transform: none;
       visibility: visible;
       inset: 0 auto 0 0;
-      /* Stretch to the viewport height like the narrow screen panel: a fixed
-                                                                                                                                                 height can fall short of the visual viewport when Firefox retracts
-                                                                                                                                                 its search bar on scroll up. */
+      /* Keep the panel at viewport height while Firefox retracts its search bar. */
       padding: var(--space-m);
     }
 

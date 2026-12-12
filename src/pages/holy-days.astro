@@ -85,7 +85,15 @@ const grouped = groupByMonth(days)
           {group.days.map((day) => (
             <li class="holy-item">
               <time class="holy-date">{holyDayDate(day)}</time>
-              <span class="holy-name">{day.english}</span>
+              <span class="holy-name">
+                {day.english === 'Passover' ? (
+                  day.english
+                ) : (
+                  <span lang="he-Latn" dir="auto">
+                    {day.english}
+                  </span>
+                )}
+              </span>
               {day.hebrew && (
                 <span class="holy-hebrew" lang="he" dir="rtl">
                   {day.hebrew}
@@ -155,9 +163,8 @@ const grouped = groupByMonth(days)
   }
 
   .holy-hebrew {
-    font-family: var(--font-display);
     font-size: var(--text-title);
-    color: var(--color-accent);
+    color: var(--color-hebrew);
     margin-left: auto;
   }
 

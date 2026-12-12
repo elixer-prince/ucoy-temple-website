@@ -5,14 +5,33 @@
  * and a Hebrew sample. Not linked from the menu.
  * Left out of search engines with noindex.
  */
+import tokenSource from '@styles/tokens.css?raw'
 import Layout from '@layouts/Layout.astro'
-import Panel from '@components/Panel.astro'
-import Callout from '@components/Callout.astro'
-import Tag from '@components/Tag.astro'
-import Figure from '@components/Figure.astro'
-import VideoPlayer from '@components/Video.astro'
-import PdfLink from '@components/PdfLink.astro'
 import Banner from '@components/Banner.astro'
+import Callout from '@components/Callout.astro'
+import Figure from '@components/Figure.astro'
+import Icon from '@components/Icon.astro'
+import PdfLink from '@components/PdfLink.astro'
+import Panel from '@components/Panel.astro'
+import SearchBox from '@components/SearchBox.astro'
+import Tag from '@components/Tag.astro'
+import VideoPlayer from '@components/Video.astro'
+
+const tokenValue = (name: string): string =>
+  tokenSource.match(new RegExp(`^\\s*--${name}:\\s*([^;]+);`, 'm'))?.[1]?.trim() ?? ''
+
+const tokenRoleValue = (role: string, theme: 'light' | 'dark'): string => {
+  const selector = theme === 'light' ? ":root[data-theme='light']" : ":root[data-theme='dark']"
+  const start = tokenSource.indexOf(selector)
+  if (start < 0) return tokenValue(`color-${role}`)
+
+  const end = tokenSource.indexOf('}', start)
+  const block = tokenSource.slice(start, end < 0 ? undefined : end)
+  return (
+    block.match(new RegExp(`--color-${role}:\\s*var\\(([^)]+)\\);`))?.[1] ??
+    tokenValue(`color-${role}`)
+  )
+}
 
 const ladders: Array<{ hue: string; displayName: string; steps: string[] }> = [
   {
@@ -45,10 +64,57 @@ const roles = [
   'text-muted',
   'accent',
   'accent-hover',
+  'error',
+  'hebrew',
   'on-accent',
   'focus',
-  'tint'
+  'tint',
+  'highlight-current',
+  'sidebar-bg',
+  'sidebar-hover',
+  'sidebar-text',
+  'sidebar-muted',
+  'sidebar-marker',
+  'sidebar-scroll'
 ]
+
+const spaces = ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl'] as const
+const icons = [
+  'chevron-down',
+  'chevron-up',
+  'menu',
+  'close',
+  'book',
+  'calendar',
+  'candle',
+  'scroll',
+  'star'
+] as const
+
+const sectionStyle = 'margin-block: var(--space-2xl)'
+const gridStyle = `display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min-component-width)), 1fr)); gap: var(--space-m)`
+const listGridStyle = `${gridStyle}; margin: 0; padding: 0; list-style: none`
+const swatchesStyle = `display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--touch-target), 1fr)); gap: var(--space-2xs); margin: 0; padding: 0; list-style: none`
+const swatchStyle = `display: flex; min-width: 0; min-height: var(--touch-target); flex-direction: column; justify-content: space-between; gap: var(--space-3xs); padding: var(--space-3xs); border: var(--border-width) solid var(--color-border)`
+const swatchLabelStyle = `width: fit-content; max-width: 100%; padding-inline: var(--space-3xs); background: var(--color-surface); color: var(--color-text); font-size: var(--text-small); overflow-wrap: anywhere`
+const roleSampleStyle = `display: grid; grid-template-columns: var(--touch-target) minmax(0, 1fr); align-items: center; gap: var(--space-2xs); min-width: 0; padding: var(--space-2xs); border: var(--border-width) solid var(--color-border); background: var(--color-surface)`
+const roleSwatchStyle = `grid-row: span 2; width: var(--touch-target); height: var(--touch-target); border: var(--border-width) solid var(--color-border)`
+const sampleCardStyle = `min-width: 0; padding: var(--space-m); border: var(--border-width) solid var(--color-border); background: var(--color-surface)`
+const themePreviewStyle = `${sampleCardStyle}; display: grid; align-content: start; gap: var(--space-s); background: var(--color-canvas); color: var(--color-text)`
+const themeSurfaceStyle = `padding: var(--space-s); border: var(--border-width) solid var(--color-border); border-inline-start: var(--border-width-heavy) solid var(--color-sidebar-marker); background: var(--color-surface); color: var(--color-text)`
+const spaceListStyle = `display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none`
+const spaceSampleStyle = `display: grid; grid-template-columns: minmax(0, 1fr) minmax(var(--space-2xl), 3fr) minmax(0, 1fr); align-items: center; gap: var(--space-s); min-width: 0`
+const componentLabelStyle = `margin: 0 0 var(--space-xs); color: var(--color-text-muted); font-size: var(--text-caption); font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase`
+const inlineItemsStyle = `display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-m)`
+const displayTextStyle = `font-size: var(--text-display); font-family: var(--font-display); font-weight: 700; line-height: var(--heading-line-height)`
+const titleTextStyle = `font-size: var(--text-title); font-family: var(--font-display); font-weight: 700; line-height: var(--heading-line-height)`
+const subtitleTextStyle = `font-size: var(--text-subtitle); font-family: var(--font-display); font-weight: 700; line-height: var(--heading-line-height)`
+const leadTextStyle = `font-size: var(--text-lead); font-family: var(--font-sans); font-weight: 500; line-height: var(--body-line-height)`
+const bodyTextStyle = `font-size: var(--text-body); font-family: var(--font-sans); line-height: var(--body-line-height)`
+const captionTextStyle = `font-size: var(--text-caption); font-family: var(--font-sans); line-height: var(--body-line-height)`
+const smallTextStyle = `font-size: var(--text-small); font-family: var(--font-sans); line-height: var(--body-line-height)`
+const brandTextStyle = `font-size: var(--text-brand); font-family: var(--font-sans); font-weight: 600; line-height: var(--heading-line-height)`
+const focusPreviewStyle = `outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset)`
 ---
 
 <Layout
@@ -57,230 +123,376 @@ const roles = [
   robots="noindex, nofollow"
   searchable={false}
 >
-  <Banner
-    slot="banner"
-    title="Service Page Banner"
-    image="/favicon.png"
-    description="Service pages display a banner with the service title and description."
-    level="h2"
-  />
-  <div class="prose">
-    <h1>Style guide</h1>
-    <p class="lead">Every ladder, every role, every block, and a Hebrew sample in both modes.</p>
+  <div class="prose style-guide" style="max-width: var(--max-content-width)">
+    <header
+      class="guide-intro"
+      style="max-width: var(--max-reading-width); margin-block-end: var(--space-2xl)"
+    >
+      <h1>Style guide</h1>
+      <p class="lead">
+        A full reference for the temple site's colors, type, spacing, themes, and shared components.
+      </p>
+      <p>
+        Use the theme switch in the site sidebar to compare the live page. Both samples below use
+        the same role tokens as the rest of the site.
+      </p>
+    </header>
 
-    <h2>Ladders</h2>
-    {ladders.map((ladder) => (
-      <section>
-        <h3>{ladder.displayName}</h3>
-        <ul class="swatches">
-          {ladder.steps.map((step) => (
-            <li class="swatch" style={`background: var(--color-${ladder.hue}-${step})`}>
-              <span>{step}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-
-    <h2>Roles</h2>
-    <ul class="swatches">
-      {roles.map((role) => (
-        <li class="swatch role" style={`background: var(--color-${role})`}>
-          <span>{role}</span>
-        </li>
-      ))}
-    </ul>
-
-    <h2>Typography</h2>
-    <section class="typography">
-      <h3>Display</h3>
-      <p class="text-display">Display text for hero sections and major headings.</p>
-
-      <h3>Title</h3>
-      <p class="text-title">Title text for page headings and section headers.</p>
-
-      <h3>Subtitle</h3>
-      <p class="text-subtitle">Subtitle text for subheadings and secondary headers.</p>
-
-      <h3>Lead</h3>
-      <p class="text-lead">Lead text for introductory paragraphs and summaries.</p>
-
-      <h3>Body</h3>
-      <p class="text-body">Body text for main content and paragraphs.</p>
-
-      <h3>Caption</h3>
-      <p class="text-caption">Caption text for labels, metadata, and small notes.</p>
-
-      <h3>Small</h3>
-      <p class="text-small">Small text for footnotes and minor details.</p>
-
-      <h3>Brand</h3>
-      <p class="text-brand">Brand text for the temple name in the sidebar.</p>
+    <section class="guide-section" style={sectionStyle} aria-labelledby="palette-heading">
+      <h2 id="palette-heading">Palette and roles</h2>
+      <p>
+        Palette values are read from <code>src/styles/tokens.css</code>. The ladder values stay
+        unchanged; page styles use named roles.
+      </p>
+      <div class="ladder-grid" style={gridStyle}>
+        {ladders.map((ladder) => (
+          <section
+            class="ladder"
+            style={sampleCardStyle}
+            aria-label={`${ladder.displayName} palette`}
+          >
+            <h3>{ladder.displayName}</h3>
+            <ul class="swatches" style={swatchesStyle}>
+              {ladder.steps.map((step) => (
+                <li
+                  class="swatch"
+                  style={`${swatchStyle}; background: var(--color-${ladder.hue}-${step})`}
+                >
+                  <span style={swatchLabelStyle}>{step}</span>
+                  <code style={swatchLabelStyle}>{tokenValue(`color-${ladder.hue}-${step}`)}</code>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <h3>Plain colors</h3>
+      <ul class="swatches special-swatches" style={swatchesStyle}>
+        {['black', 'white'].map((name) => (
+          <li class="swatch" style={`${swatchStyle}; background: var(--color-${name})`}>
+            <span style={swatchLabelStyle}>{name}</span>
+            <code style={swatchLabelStyle}>{tokenValue(`color-${name}`)}</code>
+          </li>
+        ))}
+      </ul>
+      <h3>Named roles</h3>
+      <ul class="role-grid" style={listGridStyle}>
+        {roles.map((role) => (
+          <li class="role-sample" style={roleSampleStyle}>
+            <span
+              class="role-swatch"
+              style={`${roleSwatchStyle}; background: var(--color-${role})`}
+              aria-hidden="true"
+            ></span>
+            <code style="min-width: 0; overflow-wrap: anywhere">--color-{role}</code>
+            <span style="min-width: 0; overflow-wrap: anywhere">
+              Light {tokenRoleValue(role, 'light')} · Dark {tokenRoleValue(role, 'dark')}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <h2>Blocks</h2>
-    <Panel title="Panel plain">
-      <p>A bordered surface block.</p>
-    </Panel>
-    <Panel title="Panel tint" tone="tint">
-      <p>A quiet tinted block.</p>
-    </Panel>
-    <Callout title="Callout">
-      <p>A quiet tinted note with a named title.</p>
-    </Callout>
-    <p>
-      <Tag label="Prayer booklets" /> <Tag label="Saturday" />
-    </p>
-    <Figure
-      src="/favicon.png"
-      alt="Temple mark"
-      caption="Figure with a caption."
-      width={64}
-      height={57}
-    />
-    <VideoPlayer src="/videos/shabbat-opening.mp4" caption="Player with shared caption styling." />
-    <PdfLink
-      title="Shabbat prayer booklet"
-      file="/resources/prayer-booklet"
-      category="Prayer booklets"
-      description="The download button with title, category, and description."
-    />
+    <section class="guide-section" style={sectionStyle} aria-labelledby="type-heading">
+      <h2 id="type-heading">Typography</h2>
+      <p>
+        Roboto carries body text and Oswald carries headings. Hebrew script and transliteration
+        inherit the font used where each appears.
+      </p>
+      <p>
+        <code>
+          --font-sans: {tokenValue('font-sans')}; --font-display: {tokenValue('font-display')}
+        </code>
+      </p>
+      <div class="type-grid" style={gridStyle}>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Display</h3>
+          <p class="text-display" style={displayTextStyle}>
+            A service for every season
+          </p>
+          <code>--text-display: {tokenValue('text-display')}</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Title</h3>
+          <p class="text-title" style={titleTextStyle}>
+            Weekly service and portion
+          </p>
+          <code>--text-title: {tokenValue('text-title')}</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Subtitle</h3>
+          <p class="text-subtitle" style={subtitleTextStyle}>
+            A section within the service
+          </p>
+          <code>--text-subtitle: {tokenValue('text-subtitle')}</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Lead</h3>
+          <p class="text-lead" style={leadTextStyle}>
+            An opening line with room to breathe.
+          </p>
+          <code>--text-lead: {tokenValue('text-lead')}</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Body</h3>
+          <p class="text-body" style={bodyTextStyle}>
+            The Shabbat morning service is set in a clear reading column, with comfortable spacing
+            between each part of the order.
+          </p>
+          <code>
+            --text-body: {tokenValue('text-body')}; --body-line-height:{' '}
+            {tokenValue('body-line-height')}
+          </code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Caption and small text</h3>
+          <p class="text-caption" style={captionTextStyle}>
+            Service time and figure caption
+          </p>
+          <p class="text-small" style={smallTextStyle}>
+            A quiet note or secondary label
+          </p>
+          <code>
+            --text-caption: {tokenValue('text-caption')}; --text-small: {tokenValue('text-small')}
+          </code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Brand</h3>
+          <p class="text-brand" style={brandTextStyle}>
+            United Congregation of Yisra'Yah
+          </p>
+          <code>--text-brand: {tokenValue('text-brand')}</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle}>
+          <h3>Hebrew phrase</h3>
+          <p>
+            A phrase remains on its English line: <span dir="auto">שלום</span> continues here. A
+            transliteration uses the same color:{' '}
+            <span lang="he-Latn" dir="auto">
+              Shalom
+            </span>
+            .
+          </p>
+          <code>dir="auto"</code>
+        </article>
+        <article class="type-sample" style={sampleCardStyle} lang="he" dir="rtl">
+          <h3>Hebrew passage</h3>
+          <p>פרשת השבוע נקראת בשבת בבוקר, והקהילה כולה מוזמנת להשתתף.</p>
+          <code>lang="he" dir="rtl"</code>
+        </article>
+      </div>
+    </section>
 
-    <h2>Form</h2>
-    <div class="field">
-      <label class="field-label" for="guide-name">
-        Name
-      </label>
-      <input class="field-input" id="guide-name" name="name" type="text" value="Sample field" />
-    </div>
-    <div class="field">
-      <label class="field-label" for="guide-note">
-        Note
-      </label>
-      <textarea class="field-textarea" id="guide-note" name="note">Sample text area.</textarea>
-      <p class="field-error">Sample error line: never colour alone, always words.</p>
-    </div>
-    <p>
-      <a class="button" href="/style-guide">
-        Sample button
-      </a>
-    </p>
+    <section class="guide-section" style={sectionStyle} aria-labelledby="rhythm-heading">
+      <h2 id="rhythm-heading">Spacing and shape</h2>
+      <p>Each spacing sample uses its token for width. The site keeps the square corner system.</p>
+      <ul class="space-list" style={spaceListStyle}>
+        {spaces.map((step) => (
+          <li class="space-sample" style={spaceSampleStyle}>
+            <code>--space-{step}</code>
+            <span
+              class="space-bar"
+              style={`display: block; height: var(--space-2xs); max-width: 100%; background: var(--color-sidebar-marker); width: var(--space-${step})`}
+              aria-hidden="true"
+            ></span>
+            <span style="min-width: 0; color: var(--color-text-muted); overflow-wrap: anywhere">
+              {tokenValue(`space-${step}`)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div
+        class="shape-sample"
+        style={`${sampleCardStyle}; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-s); margin-block: var(--space-m)`}
+      >
+        <span
+          class="shape-square"
+          style="width: var(--space-xl); height: var(--space-xl); border: var(--border-width-heavy) solid var(--color-accent)"
+          aria-hidden="true"
+        ></span>
+        <code>--radius: {tokenValue('radius')}</code>
+        <span>Square corners keep cards and controls direct.</span>
+      </div>
+      <p class="reading-measure" style="color: var(--color-text-muted)">
+        <code>--max-reading-width: {tokenValue('max-reading-width')}</code>
+      </p>
+    </section>
 
-    <h2>Hebrew</h2>
-    <p>
-      A phrase inside English text: <span dir="auto">שלום</span> continues the sentence.
-    </p>
-    <div lang="he" dir="rtl">
-      <p>פרשת השבוע נקראת בשבת בבוקר, והקהילה כולה מוזמנת להשתתף.</p>
-      <blockquote>
-        <p>שמע ישראל, יהוה אלוהינו, יהוה אחד.</p>
-      </blockquote>
-    </div>
+    <section class="guide-section" style={sectionStyle} aria-labelledby="theme-heading">
+      <h2 id="theme-heading">Light and dark themes</h2>
+      <div class="theme-grid" style={gridStyle}>
+        <article class="theme-preview" style={themePreviewStyle} data-theme-preview="light">
+          <h3>Light</h3>
+          <p>Body text stays clear on the canvas. Links keep their blue role.</p>
+          <div class="theme-surface" style={themeSurfaceStyle}>
+            <p>Surface role with a selected section marker.</p>
+            <a href="#component-showcase">Sample link</a>
+          </div>
+          <a class="button" href="#component-states">
+            Primary action
+          </a>
+        </article>
+        <article class="theme-preview" style={themePreviewStyle} data-theme-preview="dark">
+          <h3>Dark</h3>
+          <p>Body text stays clear on the canvas. Links keep their blue role.</p>
+          <div class="theme-surface" style={themeSurfaceStyle}>
+            <p>Surface role with a selected section marker.</p>
+            <a href="#component-showcase">Sample link</a>
+          </div>
+          <a class="button" href="#component-states">
+            Primary action
+          </a>
+        </article>
+      </div>
+      <p>
+        These are token previews, not separate themes. The live theme switch still controls the
+        entire page.
+      </p>
+    </section>
+
+    <section
+      class="guide-section"
+      style={sectionStyle}
+      id="component-showcase"
+      aria-labelledby="components-heading"
+    >
+      <h2 id="components-heading">Shared components</h2>
+      <p>
+        The live shell supplies <code>Header</code>, <code>Sidebar</code>, <code>SkipLink</code>,
+        the theme switch, and <code>Footer</code>. Use the keyboard to inspect their focus states.
+      </p>
+      <div class="component-grid" style={gridStyle}>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Banner
+          </p>
+          <Banner title="A service title" description="Saturday morning service" level="h3" />
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Panel
+          </p>
+          <Panel title="Panel title">
+            <p>A quiet surface for related content.</p>
+          </Panel>
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Callout
+          </p>
+          <Callout title="A named note">
+            <p>Meaning remains in the words, not color alone.</p>
+          </Callout>
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Tags
+          </p>
+          <p>
+            <Tag label="Prayer booklets" /> <Tag label="Saturday" />
+          </p>
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Figure
+          </p>
+          <Figure
+            src="/favicon.png"
+            alt="Temple mark"
+            caption="The existing local temple mark."
+            width={48}
+            height={43}
+          />
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Video
+          </p>
+          <VideoPlayer
+            src="/videos/shabbat-shalom.mp4"
+            caption="Local video with native controls."
+          />
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            PDF link
+          </p>
+          <PdfLink
+            title="Shabbat service booklet"
+            file="/resources/shabbat-service-booklet"
+            category="Prayer booklets"
+            description="A local resource linked through its page."
+          />
+        </article>
+        <article class="component-sample" style={sampleCardStyle}>
+          <p class="component-label" style={componentLabelStyle}>
+            Search box
+          </p>
+          <SearchBox />
+        </article>
+      </div>
+      <div class="icon-sample" style={inlineItemsStyle}>
+        <p class="component-label" style={componentLabelStyle}>
+          Icons
+        </p>
+        {icons.map((name) => (
+          <span
+            class="icon-item"
+            style="display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--color-accent)"
+          >
+            <Icon name={name} size={24} label={`${name} icon`} />
+            <span>{name}</span>
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="guide-section"
+      style={sectionStyle}
+      id="component-states"
+      aria-labelledby="states-heading"
+    >
+      <h2 id="states-heading">Control states</h2>
+      <div class="state-row" style={inlineItemsStyle}>
+        <a class="button" href="#component-showcase">
+          Default
+        </a>
+        <a
+          class="button hover-preview"
+          style="background: var(--color-accent-hover); border-color: var(--color-accent-hover)"
+          href="#component-showcase"
+        >
+          Hover
+        </a>
+        <a class="button focus-preview" style={focusPreviewStyle} href="#component-showcase">
+          Focus
+        </a>
+        <button class="button" type="button" disabled>
+          Disabled
+        </button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="guide-name">
+          Text field
+        </label>
+        <input class="field-input" id="guide-name" name="name" type="text" value="Sample field" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="guide-note">
+          Text area
+        </label>
+        <textarea
+          class="field-textarea"
+          id="guide-note"
+          name="note"
+          aria-invalid="true"
+          aria-describedby="guide-note-error"
+        >Sample text area.</textarea>
+        <p class="field-error" id="guide-note-error">
+          Sample error line. The words identify the problem.
+        </p>
+      </div>
+    </section>
   </div>
 </Layout>
-
-<style>
-  .lead {
-    font-size: var(--text-lead);
-    color: var(--color-text-muted);
-  }
-
-  .swatches {
-    list-style: none;
-    padding-left: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-  }
-
-  .swatch {
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius);
-    min-height: var(--touch-target);
-    min-width: var(--touch-target);
-    flex: 1 1 var(--touch-target);
-    display: flex;
-    align-items: end;
-    padding: var(--space-3xs);
-    color: var(--color-text);
-  }
-
-  .swatch span {
-    background: var(--color-surface);
-    border-radius: var(--radius);
-    padding: 0 var(--space-3xs);
-    font-size: var(--text-small);
-  }
-
-  .typography {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
-
-  .typography h3 {
-    font-size: var(--text-body);
-    font-weight: 600;
-    margin-bottom: var(--space-2xs);
-  }
-
-  .typography p {
-    margin-bottom: var(--space-2xs);
-  }
-
-  .text-display {
-    font-size: var(--text-display);
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: var(--heading-line-height);
-  }
-
-  .text-title {
-    font-size: var(--text-title);
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: var(--heading-line-height);
-  }
-
-  .text-subtitle {
-    font-size: var(--text-subtitle);
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: var(--heading-line-height);
-  }
-
-  .text-lead {
-    font-size: var(--text-lead);
-    font-family: var(--font-sans);
-    font-weight: 500;
-    line-height: var(--body-line-height);
-  }
-
-  .text-body {
-    font-size: var(--text-body);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    line-height: var(--body-line-height);
-  }
-
-  .text-caption {
-    font-size: var(--text-caption);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    line-height: var(--body-line-height);
-  }
-
-  .text-small {
-    font-size: var(--text-small);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    line-height: var(--body-line-height);
-  }
-
-  .text-brand {
-    font-size: var(--text-brand);
-    font-family: var(--font-sans);
-    font-weight: 600;
-    line-height: var(--heading-line-height);
-  }
-</style>

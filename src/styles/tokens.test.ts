@@ -12,6 +12,10 @@ import { join } from 'node:path'
 const root = process.cwd()
 const tokensPath = join(root, 'src', 'styles', 'tokens.css')
 const tokens = readFileSync(tokensPath, 'utf-8')
+const prose = readFileSync(join(root, 'src', 'styles', 'prose.css'), 'utf-8')
+const holyDaysPage = readFileSync(join(root, 'src', 'pages', 'holy-days.astro'), 'utf-8')
+const portionPage = readFileSync(join(root, 'src', 'pages', 'portion', '[slug].astro'), 'utf-8')
+const torahPortionPage = readFileSync(join(root, 'src', 'pages', 'torah-portion.astro'), 'utf-8')
 // The offline page source (Astro) imports tokens.css so it cannot drift.
 // The built output at dist/offline.html is checked when a build exists.
 const offlineSource = readFileSync(join(root, 'src', 'pages', 'offline.astro'), 'utf-8')
@@ -25,6 +29,8 @@ const ROLES = [
   'text-muted',
   'accent',
   'accent-hover',
+  'error',
+  'hebrew',
   'on-accent',
   'focus',
   'tint',
@@ -102,34 +108,38 @@ const LADDERS: Record<string, Record<string, string>> = {
 
 const LIGHT_ROLES: Record<Role, string> = {
   canvas: 'black-100',
-  surface: 'black-50',
-  border: 'black-600',
+  surface: 'white',
+  border: 'black-500',
   text: 'black-900',
   'text-muted': 'black-700',
   accent: 'kosher-blue-700',
   'accent-hover': 'kosher-blue-800',
-  'on-accent': 'black-50',
-  focus: 'kosher-blue-700',
-  tint: 'royal-gold-100',
-  'highlight-current': 'royal-gold-500'
+  error: 'hebrew-red-700',
+  hebrew: 'hebrew-red-700',
+  'on-accent': 'white',
+  focus: 'royal-gold-700',
+  tint: 'royal-gold-50',
+  'highlight-current': 'royal-gold-400'
 }
 
 const DARK_ROLES: Record<Role, string> = {
   canvas: 'black-950',
   surface: 'black-900',
   border: 'black-500',
-  text: 'black-200',
-  'text-muted': 'black-400',
+  text: 'black-100',
+  'text-muted': 'black-300',
   accent: 'kosher-blue-300',
   'accent-hover': 'kosher-blue-200',
+  error: 'hebrew-red-300',
+  hebrew: 'hebrew-red-300',
   'on-accent': 'black-950',
-  focus: 'kosher-blue-300',
-  tint: 'royal-gold-900',
-  'highlight-current': 'royal-gold-600'
+  focus: 'royal-gold-300',
+  tint: 'royal-gold-950',
+  'highlight-current': 'royal-gold-800'
 }
 
 const SIDEBAR_POINTS: Record<SidebarRole, string> = {
-  'sidebar-bg': 'black',
+  'sidebar-bg': 'black-900',
   'sidebar-text': 'white',
   'sidebar-muted': 'black-300',
   'sidebar-hover': 'black-800',
@@ -142,6 +152,12 @@ const TEXT_PAIRS: Array<[Role, Role]> = [
   ['text', 'surface'],
   ['text-muted', 'canvas'],
   ['text-muted', 'surface'],
+  ['text', 'tint'],
+  ['text', 'highlight-current'],
+  ['error', 'canvas'],
+  ['error', 'surface'],
+  ['hebrew', 'canvas'],
+  ['hebrew', 'surface'],
   ['accent', 'canvas'],
   ['accent', 'surface'],
   ['on-accent', 'accent']
@@ -253,6 +269,11 @@ describe('AC-2 roles', () => {
     expect(tokens).toContain(":root[data-theme='dark']")
   })
 
+  it('lets the style guide preview both role sets without copying token values', () => {
+    expect(tokens).toContain("[data-theme-preview='light']")
+    expect(tokens).toContain("[data-theme-preview='dark']")
+  })
+
   it('no page stylesheet names a ladder step', () => {
     const files = collectStyleFiles(join(root, 'src'))
     const ladderUse = /--color-(grey|royal-gold|hebrew-red|kosher-blue)-\d{2,3}/
@@ -291,6 +312,33 @@ describe('AC-2 roles', () => {
   })
 })
 
+describe('Hebrew text color', () => {
+  it('uses the Hebrew role for script and Latin transliteration', () => {
+    expect(prose).toMatch(/\.prose span\[dir='auto'\] \{[^}]*color: var\(--color-hebrew\)/s)
+    expect(prose).toMatch(/\.prose \[lang='he'\]\[dir='rtl'\] \{[^}]*color: var\(--color-hebrew\)/s)
+    expect(prose).toMatch(
+      /\.prose \[lang='he'\]\[dir='rtl'\] :where\(\*\) \{[^}]*color: var\(--color-hebrew\)/s
+    )
+    expect(prose).toMatch(/\.prose \[lang='he-Latn'\] \{[^}]*color: var\(--color-hebrew\)/s)
+    expect(prose).toMatch(
+      /\.prose \[lang='he-Latn'\] :where\(\*\) \{[^}]*color: var\(--color-hebrew\)/s
+    )
+  })
+
+  it('lets Hebrew script and transliteration inherit their surrounding font', () => {
+    expect(prose).not.toMatch(/\.prose span\[dir='auto'\] \{[^}]*font-family:/s)
+    expect(prose).not.toMatch(/\.prose \[lang='he'\]\[dir='rtl'\] \{[^}]*font-family:/s)
+    expect(prose).not.toMatch(/\.prose \[lang='he-Latn'\] \{[^}]*font-family:/s)
+    expect(prose).not.toMatch(/\.prose \[lang='he-Latn'\] :where\(\*\) \{[^}]*font-family:/s)
+    expect(holyDaysPage).not.toMatch(/\.holy-hebrew\s*\{[^}]*font-family:/s)
+    expect(portionPage).not.toMatch(/\.portion-name-he\s*\{[^}]*font-family:/s)
+    expect(portionPage).not.toMatch(/\.portion-name-en\s*\{[^}]*font-family:/s)
+    expect(portionPage).not.toMatch(/\.cycle-name\s*\{[^}]*font-family:/s)
+    expect(torahPortionPage).not.toMatch(/\.portion-name-he\s*\{[^}]*font-family:/s)
+    expect(torahPortionPage).not.toMatch(/\.portion-name-en\s*\{[^}]*font-family:/s)
+  })
+})
+
 const SIDEBAR_PAIRS: Array<[SidebarRole, SidebarRole]> = [
   ['sidebar-text', 'sidebar-bg'],
   ['sidebar-muted', 'sidebar-bg'],
@@ -310,6 +358,23 @@ describe('AC-3 contrast', () => {
       const ratio = contrast(roleValue(DARK_ROLES[fg]), roleValue(DARK_ROLES[bg]))
       expect(ratio).toBeGreaterThanOrEqual(4.5)
     }
+  })
+
+  it('borders and focus rings pass non-text contrast in both modes', () => {
+    for (const roles of [LIGHT_ROLES, DARK_ROLES]) {
+      for (const background of ['canvas', 'surface'] as const) {
+        expect(
+          contrast(roleValue(roles.border), roleValue(roles[background]))
+        ).toBeGreaterThanOrEqual(3)
+        expect(
+          contrast(roleValue(roles.focus), roleValue(roles[background]))
+        ).toBeGreaterThanOrEqual(3)
+      }
+    }
+
+    expect(
+      contrast(roleValue(SIDEBAR_POINTS['sidebar-marker']), roleValue(SIDEBAR_POINTS['sidebar-bg']))
+    ).toBeGreaterThanOrEqual(3)
   })
 
   it('sidebar pairs pass AA in both modes', () => {

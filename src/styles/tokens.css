@@ -6,7 +6,7 @@
  *   temple hues (Royal Gold, Hebrew Red, Kosher Blue) with steps 50 to 950, plus
  *   plain black and white. Exact colours from the site theme. Send new hex values
  *   any time and the steps get replaced without touching roles or components.
- *   Layer 2, roles: the ten job names pages actually use. Roles point at
+ *   Layer 2, roles: the thirteen job names pages actually use. Roles point at
  *   ladder steps with var(), never at literals. No component or page
  *   stylesheet names a ladder step directly.
  *
@@ -77,23 +77,25 @@
   --color-white: #ffffff;
 
   /* ---- Layer 2: roles, light mode (the default) ---- */
-  /* Accent stays on Kosher Blue as the final accent. Royal Gold reads as the tint behind notes. */
+  /* Royal Gold marks selected sections. Kosher Blue stays on links and actions. */
   --color-canvas: var(--color-black-100);
-  --color-surface: var(--color-black-50);
-  --color-border: var(--color-black-600);
+  --color-surface: var(--color-white);
+  --color-border: var(--color-black-500);
   --color-text: var(--color-black-900);
   --color-text-muted: var(--color-black-700);
   --color-accent: var(--color-kosher-blue-700);
   --color-accent-hover: var(--color-kosher-blue-800);
-  --color-on-accent: var(--color-black-50);
-  --color-focus: var(--color-kosher-blue-700);
-  --color-tint: var(--color-royal-gold-100);
-  --color-highlight-current: var(--color-royal-gold-500);
+  --color-error: var(--color-hebrew-red-700);
+  --color-hebrew: var(--color-hebrew-red-700);
+  --color-on-accent: var(--color-white);
+  --color-focus: var(--color-royal-gold-700);
+  --color-tint: var(--color-royal-gold-50);
+  --color-highlight-current: var(--color-royal-gold-400);
 
-  /* ---- Sidebar panel: fixed black in both modes (old site look) ----
+  /* ---- Sidebar panel: fixed ink in both modes ----
      Sidebar tokens point at ladders and extremes like every other role.
      Components inside the sidebar name only these, never a ladder step. */
-  --color-sidebar-bg: var(--color-black);
+  --color-sidebar-bg: var(--color-black-900);
   --color-sidebar-text: var(--color-white);
   --color-sidebar-muted: var(--color-black-300);
   --color-sidebar-hover: var(--color-black-800);
@@ -103,29 +105,30 @@
   /* ---- Text family ---- */
   --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Oswald', 'Arial Narrow', sans-serif;
-  --text-body: 1.0625rem;
+  --text-body: 1.125rem;
   --text-small: 0.875rem;
   --text-caption: 0.9375rem;
-  --text-lead: 1.125rem;
+  --text-lead: 1.25rem;
   /* The temple name in the sidebar masthead. Fixed rather than clamped:
      the panel width is fixed, so viewport scaling buys nothing here. */
-  --text-brand: 1.5rem;
-  --text-display: clamp(1.75rem, 1.5rem + 1.5vw, 2.25rem);
-  --text-title: clamp(1.5rem, 1.3rem + 1vw, 1.75rem);
+  --text-brand: 1.375rem;
+  --text-display: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+  --text-title: clamp(1.625rem, 1.35rem + 1vw, 2rem);
   --text-subtitle: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
-  --body-line-height: 1.65;
-  --heading-line-height: 1.25;
-  --tracking-wide: 0.05em;
+  --body-line-height: 1.7;
+  --heading-line-height: 1.2;
+  --tracking-wide: 0.06em;
+  --tracking-tight: -0.02em;
 
   /* ---- Spacing (kept 8 steps) ---- */
   --space-3xs: clamp(0.25rem, 0.6vw, 0.5rem);
   --space-2xs: clamp(0.5rem, 1.2vw, 0.75rem);
   --space-xs: clamp(0.75rem, 1.6vw, 1rem);
   --space-s: clamp(1rem, 2vw, 1.25rem);
-  --space-m: clamp(1.25rem, 2.8vw, 1.5rem);
-  --space-l: clamp(1.5rem, 3.6vw, 2rem);
-  --space-xl: clamp(2rem, 4.8vw, 2.75rem);
-  --space-2xl: clamp(2.75rem, 6.4vw, 3.5rem);
+  --space-m: clamp(1.25rem, 2.8vw, 1.75rem);
+  --space-l: clamp(1.5rem, 3.6vw, 2.25rem);
+  --space-xl: clamp(2rem, 4.8vw, 3rem);
+  --space-2xl: clamp(2.75rem, 6.4vw, 4rem);
 
   /* ---- Shape ----
      The temple reads as strict, so nothing here is rounded. One square
@@ -141,12 +144,14 @@
   --focus-offset: 3px;
   --touch-target: 2.75rem;
   --sidebar-width: 16.5rem;
-  --max-content-width: 70rem;
-  --max-wide-width: 64rem;
+  --max-content-width: 75rem;
+  --max-reading-width: 70ch;
+  --min-component-width: 18rem;
+  --max-wide-width: 68rem;
   /* The page banner: the shortest the band stands, and the lift that keeps
      the white title readable over the photo. The lift is black in both
      modes, so one value serves each theme. */
-  --banner-min-height: clamp(16rem, 38vw, 26rem);
+  --banner-min-height: clamp(16rem, 34vw, 24rem);
   --banner-text-shadow: 0 1px 8px var(--color-sidebar-bg);
 
   /* The dim layer behind the open menu on a narrow screen. It is one value
@@ -163,7 +168,7 @@
      line, and keep the panel and its dim layer on the same beat. */
   --motion-duration: 0.2s;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 /* Dark roles through the OS setting (no stored choice).
@@ -173,45 +178,54 @@
     --color-canvas: var(--color-black-950);
     --color-surface: var(--color-black-900);
     --color-border: var(--color-black-500);
-    --color-text: var(--color-black-200);
-    --color-text-muted: var(--color-black-400);
+    --color-text: var(--color-black-100);
+    --color-text-muted: var(--color-black-300);
     --color-accent: var(--color-kosher-blue-300);
     --color-accent-hover: var(--color-kosher-blue-200);
+    --color-error: var(--color-hebrew-red-300);
+    --color-hebrew: var(--color-hebrew-red-300);
     --color-on-accent: var(--color-black-950);
-    --color-focus: var(--color-kosher-blue-300);
-    --color-tint: var(--color-royal-gold-900);
-    --color-highlight-current: var(--color-royal-gold-600);
+    --color-focus: var(--color-royal-gold-300);
+    --color-tint: var(--color-royal-gold-950);
+    --color-highlight-current: var(--color-royal-gold-800);
+    color-scheme: dark;
   }
 }
 
 /* Explicit choice wins over the OS setting.*/
-:root[data-theme='light'] {
+:root[data-theme='light'],
+[data-theme-preview='light'] {
   --color-canvas: var(--color-black-100);
-  --color-surface: var(--color-black-50);
-  --color-border: var(--color-black-600);
+  --color-surface: var(--color-white);
+  --color-border: var(--color-black-500);
   --color-text: var(--color-black-900);
   --color-text-muted: var(--color-black-700);
   --color-accent: var(--color-kosher-blue-700);
   --color-accent-hover: var(--color-kosher-blue-800);
-  --color-on-accent: var(--color-black-50);
-  --color-focus: var(--color-kosher-blue-700);
-  --color-tint: var(--color-royal-gold-100);
-  --color-highlight-current: var(--color-royal-gold-500);
+  --color-error: var(--color-hebrew-red-700);
+  --color-hebrew: var(--color-hebrew-red-700);
+  --color-on-accent: var(--color-white);
+  --color-focus: var(--color-royal-gold-700);
+  --color-tint: var(--color-royal-gold-50);
+  --color-highlight-current: var(--color-royal-gold-400);
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+[data-theme-preview='dark'] {
   --color-canvas: var(--color-black-950);
   --color-surface: var(--color-black-900);
   --color-border: var(--color-black-500);
-  --color-text: var(--color-black-200);
-  --color-text-muted: var(--color-black-400);
+  --color-text: var(--color-black-100);
+  --color-text-muted: var(--color-black-300);
   --color-accent: var(--color-kosher-blue-300);
   --color-accent-hover: var(--color-kosher-blue-200);
+  --color-error: var(--color-hebrew-red-300);
+  --color-hebrew: var(--color-hebrew-red-300);
   --color-on-accent: var(--color-black-950);
-  --color-focus: var(--color-kosher-blue-300);
-  --color-tint: var(--color-royal-gold-900);
-  --color-highlight-current: var(--color-royal-gold-600);
+  --color-focus: var(--color-royal-gold-300);
+  --color-tint: var(--color-royal-gold-950);
+  --color-highlight-current: var(--color-royal-gold-800);
   color-scheme: dark;
 }
 

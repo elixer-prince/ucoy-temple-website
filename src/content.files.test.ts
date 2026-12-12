@@ -94,6 +94,34 @@ describe('AC-2: Sample service files exist and validate against schema', () => {
   })
 })
 
+describe('Hebrew transliteration markup', () => {
+  it('marks standalone transliterated prayer and song lines with their language', () => {
+    const serviceFiles = readdirSync(join(contentDir, 'services')).filter((name) =>
+      name.endsWith('.mdx')
+    )
+    const startsWithTransliteration =
+      /^(?:\s*(?:-\s*)?(?:\*\*(?:(?:\(\d+\)\s*)?Leader|Congregation):\*\*\s*)?)(?:SHEMA|SHIMA|BA-RUKH|BARUKH|Barukh|Baruch|Bar’chu|Bar'chu|Vay'hi|Ye’simcha|Ye’simech|Mi ha-ish|Eishet Chayil|Yish-va|Henie ma tov|Hevenu shalom|Shalu shalom|Od avinu|Shalom alechem|Shalom aleichem|Shalom Alechem|Shalom)(?:\b|\s|$)/i
+    const unmarked: string[] = []
+
+    for (const name of serviceFiles) {
+      const body = getBody(readFileSync(join(contentDir, 'services', name), 'utf-8'))
+      let insideTransliteration = false
+      for (const [index, line] of body.split('\n').entries()) {
+        if (line.includes('<span lang="he-Latn" dir="auto">')) {
+          insideTransliteration = true
+        }
+        const content = line.replace(/^.*?<span lang="he-Latn" dir="auto">/, '')
+        if (startsWithTransliteration.test(content) && !insideTransliteration) {
+          unmarked.push(`${name}:${index + 1}`)
+        }
+        if (line.includes('</span>')) insideTransliteration = false
+      }
+    }
+
+    expect(unmarked).toEqual([])
+  })
+})
+
 describe('AC-4: Videos appear in body in written order with text around them', () => {
   it('shabbat-morning.mdx has four Video calls with text before, between, and after', () => {
     // The four recordings the content sweep brought in (two anthems, two theme
@@ -760,7 +788,7 @@ describe('feature 9: the sweep carried the old site text into the service bodies
     expect(morning).toMatch(/^1\. <span dir="auto">יהוה<\/span>, You have been our refuge/m)
     expect(morning).toMatch(/^\d+\. “You do not murder\.”$/m)
     // Song lyrics keep their bullets.
-    expect(morning).toMatch(/^- Shabbat Shalom\.$/m)
+    expect(morning).toMatch(/^-\s*<span lang="he-Latn" dir="auto">\s*Shabbat Shalom\.\s*<\/span>/m)
     expect(morning).toMatch(/^- Maker of Heaven and Earth, O\. \(Three Times\)$/m)
   })
 

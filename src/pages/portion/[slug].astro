@@ -108,7 +108,11 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
   <div class="prose">
     <article class="portion">
       <header class="portion-header">
-        <h1>{portion.nameEn}</h1>
+        <h1>
+          <span lang="he-Latn" dir="auto">
+            {portion.nameEn}
+          </span>
+        </h1>
         <p class="portion-when text-muted">
           Portion {portion.index + 1} of {cycleSize} in the annual cycle
         </p>
@@ -121,7 +125,9 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
         <p class="portion-name-he" lang="he" dir="rtl">
           {portion.nameHe}
         </p>
-        <p class="portion-name-en">{portion.nameEn}</p>
+        <p class="portion-name-en" lang="he-Latn" dir="auto">
+          {portion.nameEn}
+        </p>
         {portion.summary && <p class="portion-summary text-muted">{portion.summary}</p>}
       </div>
 
@@ -196,8 +202,12 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
       ) : (
         <Callout title="No commentary written yet">
           <p>
-            The Congregation has not written a commentary for {portion.nameEn} yet. The portion is
-            read at our Shabbat morning service in Hebrew and then again in English.
+            The Congregation has not written a commentary for{' '}
+            <span lang="he-Latn" dir="auto">
+              {portion.nameEn}
+            </span>{' '}
+            yet. The portion is read at our Shabbat morning service in Hebrew and then again in
+            English.
           </p>
           <p>
             <a href="/torah-portion">This week's Torah portion</a> shows what is being read now.
@@ -210,11 +220,15 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
       <nav class="cycle" aria-label="Portions either side of this one">
         <a class="cycle-link cycle-previous" href={`/portion/${previous.slug}`}>
           <span class="cycle-label text-muted">Previous portion</span>
-          <span class="cycle-name">{previous.nameEn}</span>
+          <span class="cycle-name" lang="he-Latn" dir="auto">
+            {previous.nameEn}
+          </span>
         </a>
         <a class="cycle-link cycle-next" href={`/portion/${next.slug}`}>
           <span class="cycle-label text-muted">Next portion</span>
-          <span class="cycle-name">{next.nameEn}</span>
+          <span class="cycle-name" lang="he-Latn" dir="auto">
+            {next.nameEn}
+          </span>
         </a>
       </nav>
     </article>
@@ -241,14 +255,12 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
   }
 
   .portion-name-he {
-    font-family: var(--font-display);
     font-size: var(--text-title);
     line-height: var(--heading-line-height);
     margin: 0 0 var(--space-3xs) 0;
   }
 
   .portion-name-en {
-    font-family: var(--font-display);
     font-size: var(--text-subtitle);
     margin: 0 0 var(--space-3xs) 0;
   }
@@ -322,7 +334,6 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
   }
 
   .cycle-name {
-    font-family: var(--font-display);
     font-size: var(--text-subtitle);
     color: var(--color-accent);
   }

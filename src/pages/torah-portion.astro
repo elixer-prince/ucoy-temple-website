@@ -81,7 +81,9 @@ function shortDate(date: Date): string {
         <p class="portion-name-he" lang="he" dir="rtl">
           {portion.nameHe}
         </p>
-        <p class="portion-name-en">{portion.nameEn}</p>
+        <p class="portion-name-en" lang="he-Latn" dir="auto">
+          {portion.nameEn}
+        </p>
         {portion.summary && <p class="portion-summary text-muted">{portion.summary}</p>}
       </div>
 
@@ -89,7 +91,11 @@ function shortDate(date: Date): string {
         <Callout title="A special reading this Shabbat">
           <p>
             This Shabbat is a festival, so the regular weekly portion is not read. The Congregation
-            reads {portion.nameEn} instead.
+            reads{' '}
+            <span lang="he-Latn" dir="auto">
+              {portion.nameEn}
+            </span>{' '}
+            instead.
           </p>
         </Callout>
       )}
@@ -107,14 +113,22 @@ function shortDate(date: Date): string {
       */}
       {commentarySlug && (
         <section class="portion-teaching">
-          <h2>Commentary for {portion.nameEn}</h2>
+          <h2>
+            Commentary for{' '}
+            <span lang="he-Latn" dir="auto">
+              {portion.nameEn}
+            </span>
+          </h2>
           <p class="lead">
             The Congregation's commentary on this portion is on its own page, where it stays the
             same whichever week it comes round.
           </p>
           <p>
             <a class="button" href={`/portion/${commentarySlug}`}>
-              Read the commentary on {portion.nameEn}
+              Read the commentary on{' '}
+              <span lang="he-Latn" dir="auto">
+                {portion.nameEn}
+              </span>
             </a>
           </p>
         </section>
@@ -139,7 +153,7 @@ function shortDate(date: Date): string {
             {upcoming.map((week) => (
               <li class="coming-item">
                 <span class="coming-date text-muted">{shortDate(week.shabbatDate)}</span>
-                <span class="coming-name">
+                <span class="coming-name" lang="he-Latn" dir="auto">
                   {week.nameEn}
                   {week.isSpecial && <Tag label="Special reading" />}
                 </span>
@@ -183,14 +197,12 @@ function shortDate(date: Date): string {
   }
 
   .portion-name-he {
-    font-family: var(--font-display);
     font-size: var(--text-title);
     line-height: var(--heading-line-height);
     margin: 0 0 var(--space-3xs) 0;
   }
 
   .portion-name-en {
-    font-family: var(--font-display);
     font-size: var(--text-subtitle);
     margin: 0 0 var(--space-3xs) 0;
   }

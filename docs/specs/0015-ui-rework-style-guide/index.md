@@ -1,7 +1,7 @@
 # 0015. UI rework and style guide revamp
 
 **Date**: 2026-12-11
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 
@@ -16,7 +16,7 @@ This decision refreshes the temple site's visual system and rebuilds `/style-gui
 
 **Acceptance criteria**:
 
-- **AC-1**: Before the first visual pass, the engineer receives and reviews phone screenshots of the existing Google Sites home page and Shabbat morning service page. The screenshots guide the temple's recognizable visual identity, not a literal recreation of its hidden CSS. Desktop screenshots are used if the engineer supplies them as references.
+- **AC-1**: Before the visual pass, the engineer reviews the two supplied Shabbat morning service screenshots at `reference-images/01_shabbat-morning-service-page.png` and `reference-images/02_shabbat-morning-service-mobile-page.png`. They guide the Shabbat service pilot; no home page screenshot is required. The home page stays unchanged during the pilot and is addressed only after it in the later site wide pass.
 - **AC-2**: Every existing palette ladder value stays unchanged. Role assignments, typography scale, line length, and spacing may be refined within the existing token system. `Roboto` and `Oswald` remain the configured faces, and Hebrew continues to use the device supplied fallback. On the Shabbat morning service at phone width, a modest body text increase is compared with the current size and kept only if it improves reading without crowding the page.
 - **AC-3**: The work changes presentation only. Existing routes, page order, content order, navigation behavior, theme behavior, and page interactions remain unchanged.
 - **AC-4**: The revised visual system is applied to every existing route, including the home page, content pages, services, Shabbatonim, resources, Torah portion pages, calendar, search, contact, `/offline`, and the not found page. It remains usable at narrow phone widths and on desktop.
@@ -89,13 +89,13 @@ None. No new environment variables, secrets, or third party services are needed.
 
 ## Build plan
 
-The project uses a Tracer Bullet approach. First prove the revised tokens, long form reading, Hebrew fallback, responsive shell, and theme behavior together on the Shabbat morning service. Then extend the proven system to every route and finish the style guide and brand graphics.
+The project uses a Tracer Bullet approach. First prove the revised tokens, long form reading, Hebrew fallback, responsive shell, and theme behavior together on the Shabbat morning service. Keep the home page unchanged during this pilot. Afterward, extend the proven system across the routes, then finish the style guide and brand graphics.
 
-1. Receive and review the phone screenshots and approved local brand files. Record which assets are supplied and use the screenshots only as a visual identity reference, satisfies **AC-1**, **AC-7**.
-2. Refine token roles, type scale, spacing, prose, and shared component styles on the Shabbat morning service. Compare the modest body size change against the existing reading at phone width and confirm both themes, satisfies **AC-2**, **AC-3**, **AC-6**, **AC-9**.
-3. Apply the proven component and page treatment to every existing route, including `/offline` and the not found page, without changing content, page order, routes, or behavior, satisfies **AC-3**, **AC-4**, **AC-6**, **AC-8**.
+1. Review the two supplied Shabbat morning service screenshots at `reference-images/01_shabbat-morning-service-page.png` and `reference-images/02_shabbat-morning-service-mobile-page.png`. Use them as visual references for the service pilot. A home page screenshot and approved local brand files are not prerequisites for this task, satisfies **AC-1**.
+2. Refine token roles, type scale, spacing, prose, and shared component styles on the Shabbat morning service only. Keep the home page unchanged during the pilot. Compare the modest body size change against the existing reading at phone width and confirm both themes, satisfies **AC-2**, **AC-3**, **AC-6**, **AC-9**.
+3. After the service pilot, apply the proven component and page treatment to every existing route, including the home page, `/offline`, and the not found page, without changing content, page order, routes, or behavior, satisfies **AC-3**, **AC-4**, **AC-6**, **AC-8**.
 4. Rebuild `/style-guide` as the full reference for tokens, typography, themes, shared components, and their states. Preserve its noindex, no search, no sitemap, and unlinked behavior, satisfies **AC-5**, **AC-8**.
-5. Update the favicon, PWA icons, social card, and any approved temple imagery using local files. Confirm the manifest, metadata, and offline precache include the required assets, satisfies **AC-7**, **AC-8**.
+5. Once the temple approved local brand files are supplied, update the favicon, PWA icons, social card, and any approved temple imagery. Confirm the manifest, metadata, and offline precache include the required assets, satisfies **AC-7**, **AC-8**.
 6. Complete the manual checklist and run `npm run check`, `npm run build`, and `npm run test`. Confirm the palette values, contrast, literal scan, stylesheet budget, responsive behavior, accessibility, and offline experience, satisfies **AC-4**, **AC-6**, **AC-8**, **AC-9**, **AC-10**.
 
 ## Rationale

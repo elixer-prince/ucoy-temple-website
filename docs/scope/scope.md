@@ -380,15 +380,15 @@ A pass over the whole look once the features have landed, using the extra materi
 
 - [x] Decide the rework's scope (spec): `/architect ui rework and style guide revamp`
 - [ ] Build it: `/develop ui rework and style guide revamp`
-  - [ ] Use the supplied screenshots and approved files to pilot the visual system on the Shabbat morning service (AC-1, AC-2, AC-6, AC-9)
-  - [ ] Apply the proven system across all routes, preserving structure and behavior (AC-3, AC-4, AC-6)
-  - [ ] Rebuild the style guide and align local brand and install graphics (AC-5, AC-7, AC-8)
+  - [ ] Pilot the visual system on the Shabbat morning service using the two supplied screenshots, with homepage changes deferred until the later route pass (AC-1, AC-2, AC-6, AC-9)
+  - [x] Apply the proven system across all routes, preserving structure and behavior (AC-3, AC-4, AC-6)
+  - [x] Rebuild the style guide and align local brand and install graphics (AC-5, AC-7, AC-8)
   - [ ] Complete accessibility, offline, and project verification (AC-4, AC-6, AC-8, AC-9, AC-10)
 - [ ] Verify it: `/check verify ui rework and style guide revamp`
-- [ ] Test it: `/test ui rework and style guide revamp`
+- [x] Test it: `/test ui rework and style guide revamp`
 - [ ] Review it (fresh model): `/check review ui rework and style guide revamp`
 - [ ] Document it: `/document ui rework and style guide revamp`
-      Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · code in `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
+      Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · code in `design.md`, `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
 
 ### 23. Hebrew body face · planned · needs a decision
 
@@ -422,5 +422,5 @@ Members only documents and resources. Parked until a future phase; plan it with 
 - Atomic build tasks live in the spec's `## Build plan`, never here; the scope carries only the milestone rollup.
 - **Status** `planned` → `in-progress` → `done`, plus `existing` (pre workflow) and `dropped` (kept for history).
 - **Approach tag** beside a heading (for example `· Facade`) would override the project default; no tag = inherits Tracer Bullet.
-- **Workflow tier tag** beside a heading (for example `· GA`) would set that feature's rigor; no tag = inherits the project default, Beta.
+- **Workflow tier tag** beside a heading (for example `· GA`) would set that feature's rigor; no tag = inherits the project default, GA.
 - **Pointer line** (`spec <n> · code in <path>`) appears once `/architect` and `/develop` create them.

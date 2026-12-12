@@ -1,9 +1,7 @@
 ---
 /**
  * Full width banner (spec 0004, page hero).
- * Photo with the page title centred over it, like the Friday Evening
- * Home Ritual banner in the reference: candles edge to edge with the
- * title on top.
+ * A local photo or a token based dark surface carries the page title.
  *
  * Place it in Layout's banner slot so it sits above the padded content
  * column and spans the content area edge to edge with no gap:
@@ -20,7 +18,7 @@
  * The title prop is the page title, so the page must not render a second
  * h1 of its own. Set level to h2 only when the page already has an h1.
  *
- * The image is a path under public/, the same pattern the Video player
+ * An optional image is a path under public/, the same pattern the Video player
  * uses for files under public/videos/ (spec 0003). It paints as the
  * band's own CSS background with `background-attachment: fixed`, so the
  * photo holds still in the viewport while the band and the page scroll
@@ -32,23 +30,27 @@
  * scrolls with the page.
  */
 interface Props {
-  /** Page title drawn over the photo. Also the accessible name. */
+  /** Page title drawn over the banner. Also the accessible name. */
   title: string
-  /** Photo path under public/, such as /images/candles.jpg. */
-  image: string
+  /** Optional photo path under public/, such as /images/candles.jpg. */
+  image?: string
   /** Small kicker above the title, such as Weekly Shabbat Services. */
   eyebrow?: string
   /** One line under the title. */
   description?: string
   /** Heading level. h1 when the banner holds the page title. */
-  level?: 'h1' | 'h2'
+  level?: 'h1' | 'h2' | 'h3'
 }
 
 const { title, image, eyebrow, description, level = 'h1' } = Astro.props
 const Heading = level
 ---
 
-<section class="banner" aria-labelledby="banner-title" style={`--banner-image: url('${image}')`}>
+<section
+  class:list={['banner', { 'banner--plain': !image }]}
+  aria-labelledby="banner-title"
+  style={image ? `--banner-image: url('${image}')` : undefined}
+>
   <div class="banner-shade" aria-hidden="true"></div>
   <div class="banner-content">
     {eyebrow && <p class="banner-eyebrow">{eyebrow}</p>}
@@ -76,6 +78,11 @@ const Heading = level
     background-repeat: no-repeat;
     /* Pinned to the viewport, so the band windows onto a still photo. */
     background-attachment: fixed;
+  }
+
+  .banner--plain {
+    background-image: linear-gradient(135deg, var(--color-sidebar-bg), var(--color-sidebar-hover));
+    background-attachment: scroll;
   }
 
   /* One flat dark layer, not a gradient stop, so no literal colour is needed. */

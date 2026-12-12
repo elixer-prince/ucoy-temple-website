@@ -8,7 +8,10 @@
  */
 
 .prose {
+  max-width: var(--max-reading-width);
+  margin-inline: auto;
   color: var(--color-text);
+  font-size: var(--text-body);
   line-height: var(--body-line-height);
   overflow-wrap: break-word;
 }
@@ -27,6 +30,11 @@
   color: var(--color-text);
   margin-top: var(--space-l);
   margin-bottom: var(--space-xs);
+}
+
+.prose h2 {
+  padding-inline-start: var(--space-xs);
+  border-inline-start: var(--border-width-heavy) solid var(--color-sidebar-marker);
 }
 
 .prose h1 {
@@ -118,16 +126,30 @@
 
 /* Hebrew phrase inside English text. */
 .prose span[dir='auto'] {
-  font-family: var(--font-display);
+  color: var(--color-hebrew);
   unicode-bidi: plaintext;
 }
 
 /* Hebrew passage: full right to left block. */
 .prose [lang='he'][dir='rtl'] {
-  font-family: var(--font-display);
+  color: var(--color-hebrew);
   direction: rtl;
   text-align: start;
   quotes: '\05F4' '\05F4' '\05F4' '\05F4';
+}
+
+.prose [lang='he'][dir='rtl'] :where(*) {
+  color: var(--color-hebrew);
+}
+
+/* Hebrew transliteration written with Latin characters. */
+.prose [lang='he-Latn'] {
+  color: var(--color-hebrew);
+  unicode-bidi: plaintext;
+}
+
+.prose [lang='he-Latn'] :where(*) {
+  color: var(--color-hebrew);
 }
 
 .prose [lang='he'][dir='rtl']:where(ul, ol) {
