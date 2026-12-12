@@ -6,6 +6,64 @@ import sitemap from '@astrojs/sitemap'
 import { precacheManifest } from './integrations/precache-manifest.mjs'
 import pagefind from 'astro-pagefind'
 
+// Each local variant is one font file from an installed @fontsource package.
+// The unicode ranges match the latin and latin-ext subsets the remote
+// Fontsource provider used to serve, so the browser downloads only the
+// subset a page needs.
+const subsetUnicodeRanges = {
+  latin: [
+    'U+0000-00FF',
+    'U+0131',
+    'U+0152-0153',
+    'U+02BB-02BC',
+    'U+02C6',
+    'U+02DA',
+    'U+02DC',
+    'U+0304',
+    'U+0308',
+    'U+0329',
+    'U+2000-206F',
+    'U+20AC',
+    'U+2122',
+    'U+2191',
+    'U+2193',
+    'U+2212',
+    'U+2215',
+    'U+FEFF',
+    'U+FFFD'
+  ],
+  'latin-ext': [
+    'U+0100-02BA',
+    'U+02BD-02C5',
+    'U+02C7-02CC',
+    'U+02CE-02D7',
+    'U+02DD-02FF',
+    'U+0304',
+    'U+0308',
+    'U+0329',
+    'U+1D00-1DBF',
+    'U+1E00-1E9F',
+    'U+1EF2-1EFF',
+    'U+2020',
+    'U+20A0-20AB',
+    'U+20AD-20C0',
+    'U+2113',
+    'U+2C60-2C7F',
+    'U+A720-A7FF'
+  ]
+}
+
+function fontVariants(slug, weights) {
+  return Object.entries(subsetUnicodeRanges).flatMap(([subset, unicodeRange]) =>
+    weights.map((weight) => ({
+      weight,
+      style: 'normal',
+      unicodeRange,
+      src: [`@fontsource/${slug}/files/${slug}-${subset}-${weight}-normal.woff2`]
+    }))
+  )
+}
+
 export default defineConfig({
   // Static output: every page is prebuilt as HTML and served from Cloudflare
   // Pages. There is no server, no database and no sign in.
@@ -61,31 +119,34 @@ export default defineConfig({
     }
   },
 
-  // Fonts are downloaded at build time and served from this site, never from a
-  // third party at runtime, so they keep working offline once the service
-  // worker has cached them (spec 0001, AC-7). Roboto carries body text and
-  // Oswald carries the display face. Latin subsets only: the Hebrew subset
-  // claim could not be confirmed, so Hebrew falls back to the device Hebrew
-  // face rather than risking a failed build (spec 0004 Follow-up).
+  // Fonts come from the installed @fontsource packages and are served from
+  // this site, never from a third party at runtime, so they keep working
+  // offline once the service worker has cached them (spec 0001, AC-7). The
+  // local provider reads the font files from disk, so the build itself needs
+  // no network access for fonts. A failed font download on the build host
+  // used to stop the whole build at the jsdelivr fetch. Roboto carries body
+  // text and Oswald carries the display face. Latin subsets only: the Hebrew
+  // subset claim could not be confirmed, so Hebrew falls back to the device
+  // Hebrew face rather than risking a failed build (spec 0004 Follow-up).
   fonts: [
     {
       name: 'Roboto',
       cssVariable: '--font-sans',
-      provider: fontProviders.fontsource(),
-      weights: [400, 500, 700],
-      styles: ['normal'],
-      subsets: ['latin', 'latin-ext'],
-      fallbacks: ['system-ui', 'sans-serif']
+      provider: fontProviders.local(),
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: fontVariants('roboto', [400, 500, 700])
+      }
     },
     {
       // Display face. Latin only; Hebrew falls back to the device face.
       name: 'Oswald',
       cssVariable: '--font-serif',
-      provider: fontProviders.fontsource(),
-      weights: [400, 500, 600, 700],
-      styles: ['normal'],
-      subsets: ['latin', 'latin-ext'],
-      fallbacks: ['Arial Narrow', 'sans-serif']
+      provider: fontProviders.local(),
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+      options: {
+        variants: fontVariants('oswald', [400, 500, 600, 700])
+      }
     }
   ],
 
