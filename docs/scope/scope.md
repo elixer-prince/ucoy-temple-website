@@ -9,35 +9,35 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                                       | Phase      | Status  |
-| --- | --------------------------------------------- | ---------- | ------- |
-| 1   | Stack & architecture                          | Foundation | done    |
-| 2   | Coding standards & tooling                    | Foundation | done    |
-| 3   | Content model                                 | Foundation | done    |
-| 4   | Design system & UI foundation                 | Foundation | done    |
-| 27  | Client side navigation                        | Foundation | done    |
-| 5   | Site shell, home & first service page offline | Slice 1    | done    |
-| 6   | Friday service page                           | Slice 2    | done    |
-| 7   | Weekly Torah portion page                     | Slice 2    | done    |
-| 8   | Closing of Shabbat page                       | Slice 2    | done    |
-| 24  | Commentary for every Torah portion            | Slice 2    | done    |
-| 9   | Content sweep of the current site             | Slice 3    | done    |
-| 10  | High Holy Days section                        | Slice 3    | done    |
-| 11  | Temple information & contact                  | Slice 3    | done    |
-| 21  | Exact palette from the current site           | Slice 3    | done    |
-| 12  | Holy Days calendar                            | Slice 4    | done    |
-| 13  | Site search                                   | Slice 4    | done    |
-| 14  | Product analytics                             | Slice 4    | done    |
-| 15  | SEO, metadata & performance                   | Slice 4    | done    |
-| 16  | Site wide offline & install                   | Slice 4    | done    |
-| 22  | Offline PDFs                                  | Slice 4    | done    |
-| 26  | Commentary index                              | Slice 4    | done    |
-| 25  | UI rework and style guide revamp              | Rework     | planned |
-| 23  | Hebrew body face                              | Rework     | planned |
-| 17  | Private Temple Treasury                       | Deferred   | planned |
-| 18  | Attendance tracking                           | Deferred   | planned |
-| 19  | Admin dashboard & member accounts             | Deferred   | planned |
-| 20  | Private documents & member area               | Deferred   | planned |
+| #   | Feature                                       | Phase      | Status      |
+| --- | --------------------------------------------- | ---------- | ----------- |
+| 1   | Stack & architecture                          | Foundation | done        |
+| 2   | Coding standards & tooling                    | Foundation | done        |
+| 3   | Content model                                 | Foundation | done        |
+| 4   | Design system & UI foundation                 | Foundation | done        |
+| 27  | Client side navigation                        | Foundation | done        |
+| 5   | Site shell, home & first service page offline | Slice 1    | done        |
+| 6   | Friday service page                           | Slice 2    | done        |
+| 7   | Weekly Torah portion page                     | Slice 2    | done        |
+| 8   | Closing of Shabbat page                       | Slice 2    | done        |
+| 24  | Commentary for every Torah portion            | Slice 2    | done        |
+| 9   | Content sweep of the current site             | Slice 3    | done        |
+| 10  | High Holy Days section                        | Slice 3    | done        |
+| 11  | Temple information & contact                  | Slice 3    | done        |
+| 21  | Exact palette from the current site           | Slice 3    | done        |
+| 12  | Holy Days calendar                            | Slice 4    | done        |
+| 13  | Site search                                   | Slice 4    | done        |
+| 14  | Product analytics                             | Slice 4    | done        |
+| 15  | SEO, metadata & performance                   | Slice 4    | done        |
+| 16  | Site wide offline & install                   | Slice 4    | done        |
+| 22  | Offline PDFs                                  | Slice 4    | done        |
+| 26  | Commentary index                              | Slice 4    | done        |
+| 25  | UI rework and style guide revamp              | Rework     | in-progress |
+| 23  | Hebrew body face                              | Rework     | planned     |
+| 17  | Private Temple Treasury                       | Deferred   | planned     |
+| 18  | Attendance tracking                           | Deferred   | planned     |
+| 19  | Admin dashboard & member accounts             | Deferred   | planned     |
+| 20  | Private documents & member area               | Deferred   | planned     |
 
 ## Foundations
 
@@ -373,13 +373,22 @@ List all 53 portions in one place with links to each page, so members can find a
 
 ## Rework: the look, after the features
 
-### 25. UI rework and style guide revamp · planned
+### 25. UI rework and style guide revamp · in-progress
 
 A pass over the whole look once the features have landed, using the extra material and information you will have by then: the style guide rebuilt to show the revised system, the palette and typography settled, and the Hebrew face decision (feature 23) taken as part of the same work rather than separately.
 **Done when:** the style guide shows the revised system, the palette and type are settled, the Hebrew face is decided and recorded, and every page still passes both colour modes and the literal scan.
 
-- [ ] Decide the rework's scope (spec): `/architect ui rework and style guide revamp`
+- [x] Decide the rework's scope (spec): `/architect ui rework and style guide revamp`
 - [ ] Build it: `/develop ui rework and style guide revamp`
+  - [ ] Use the supplied screenshots and approved files to pilot the visual system on the Shabbat morning service (AC-1, AC-2, AC-6, AC-9)
+  - [ ] Apply the proven system across all routes, preserving structure and behavior (AC-3, AC-4, AC-6)
+  - [ ] Rebuild the style guide and align local brand and install graphics (AC-5, AC-7, AC-8)
+  - [ ] Complete accessibility, offline, and project verification (AC-4, AC-6, AC-8, AC-9, AC-10)
+- [ ] Verify it: `/check verify ui rework and style guide revamp`
+- [ ] Test it: `/test ui rework and style guide revamp`
+- [ ] Review it (fresh model): `/check review ui rework and style guide revamp`
+- [ ] Document it: `/document ui rework and style guide revamp`
+      Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · code in `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
 
 ### 23. Hebrew body face · planned · needs a decision
 
