@@ -78,10 +78,10 @@ function shortDate(date: Date): string {
       <!-- The portion name, in both scripts. The Hebrew is a block so it takes
            the right to left treatment from prose.css (spec 0004, AC-7). -->
       <div class="portion-name">
-        <p class="portion-name-he" lang="he" dir="rtl">
+        <p class="portion-name-he hebrew-accent" lang="he" dir="rtl">
           {portion.nameHe}
         </p>
-        <p class="portion-name-en" lang="he-Latn" dir="auto">
+        <p class="portion-name-en hebrew-accent" lang="he-Latn" dir="auto">
           {portion.nameEn}
         </p>
         {portion.summary && <p class="portion-summary text-muted">{portion.summary}</p>}
@@ -170,7 +170,7 @@ function shortDate(date: Date): string {
 
       <p>
         The weekly portion is read from the scroll at our Shabbat morning service, chanted in Hebrew
-        and then read again in English. Visitors are always welcome, and the
+        and then read again in English. Visitors are always welcome, and the{' '}
         <a href="/services/shabbat-morning">order of that service</a> is on this site.
       </p>
     </article>
@@ -216,6 +216,10 @@ function shortDate(date: Date): string {
     font-size: var(--text-lead);
     line-height: var(--body-line-height);
     color: var(--color-text-muted);
+  }
+
+  .portion-teaching .button {
+    gap: var(--space-3xs);
   }
 
   .haftarah-summary {

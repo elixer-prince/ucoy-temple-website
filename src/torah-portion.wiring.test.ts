@@ -136,6 +136,16 @@ describe('feature 7 and 24: the temple teaches the portion, the calendar does no
     expect(page).toContain('/portion/')
   })
 
+  it('keeps a visible gap before the portion name in the commentary button', () => {
+    expect(page).toMatch(/\.portion-teaching \.button\s*\{\s*gap:\s*var\(--space-3xs\);?\s*\}/)
+  })
+
+  it('keeps a space before the inline Shabbat service link', () => {
+    expect(page).toMatch(
+      /Visitors are always welcome, and the\s*\{' '\}\s*<a href="\/services\/shabbat-morning">order of/
+    )
+  })
+
   it('names the commentary file after the slug the module produces', () => {
     expect(readdirSync(notesDir)).toContain('bereshit.md')
   })
@@ -197,6 +207,12 @@ describe('feature 24: the portion page keeps the same ground rules', () => {
   it('keeps the transliterated portion heading in the text color', () => {
     expect(portionPage).toMatch(
       /\.portion-header h1 \[lang='he-Latn'\]\s*\{\s*color:\s*var\(--color-text\)/
+    )
+  })
+
+  it('keeps the reference date in the text color', () => {
+    expect(portionPage).toMatch(
+      /\.reference-note span\[dir='auto'\]\s*\{\s*color:\s*var\(--color-text\)/
     )
   })
 

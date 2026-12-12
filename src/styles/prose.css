@@ -2,9 +2,8 @@
  *
  * Applied with class prose around rendered markdown and MDX bodies.
  * Only role names, text tokens, space tokens, and shape tokens appear here.
- * Hebrew: a phrase inside English text carries dir auto on a span; a full
- * passage is a block with lang he and dir rtl. Both are styled here so no
- * page carries direction rules of its own.
+ * Hebrew direction comes from language and direction attributes. Color is
+ * contextual, so `.hebrew-accent` opts selected text into the Hebrew role.
  */
 
 .prose {
@@ -126,29 +125,24 @@
 
 /* Hebrew phrase inside English text. */
 .prose span[dir='auto'] {
-  color: var(--color-hebrew);
   unicode-bidi: plaintext;
 }
 
 /* Hebrew passage: full right to left block. */
 .prose [lang='he'][dir='rtl'] {
-  color: var(--color-hebrew);
   direction: rtl;
   text-align: start;
   quotes: '\05F4' '\05F4' '\05F4' '\05F4';
 }
 
-.prose [lang='he'][dir='rtl'] :where(*) {
-  color: var(--color-hebrew);
-}
-
 /* Hebrew transliteration written with Latin characters. */
 .prose [lang='he-Latn'] {
-  color: var(--color-hebrew);
   unicode-bidi: plaintext;
 }
 
-.prose [lang='he-Latn'] :where(*) {
+/* Apply red only when the page marks Hebrew text as an intentional accent. */
+.prose .hebrew-accent,
+.prose .hebrew-accent :where(*) {
   color: var(--color-hebrew);
 }
 

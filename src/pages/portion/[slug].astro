@@ -122,10 +122,10 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
            the right to left treatment from prose.css and this page writes no
            direction rule of its own (spec 0004, AC-7). */}
       <div class="portion-name">
-        <p class="portion-name-he" lang="he" dir="rtl">
+        <p class="portion-name-he hebrew-accent" lang="he" dir="rtl">
           {portion.nameHe}
         </p>
-        <p class="portion-name-en" lang="he-Latn" dir="auto">
+        <p class="portion-name-en hebrew-accent" lang="he-Latn" dir="auto">
           {portion.nameEn}
         </p>
         {portion.summary && <p class="portion-summary text-muted">{portion.summary}</p>}
@@ -241,6 +241,10 @@ const referenceDate = portion.shabbatDate.toLocaleDateString('en-GB', {
   }
 
   .portion-header h1 [lang='he-Latn'] {
+    color: var(--color-text);
+  }
+
+  .reference-note span[dir='auto'] {
     color: var(--color-text);
   }
 

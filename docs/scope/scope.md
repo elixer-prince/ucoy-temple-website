@@ -386,7 +386,7 @@ A pass over the whole look once the features have landed, using the extra materi
   - [ ] Complete accessibility, offline, and project verification (AC-4, AC-6, AC-8, AC-9, AC-10)
 - [ ] Verify it: `/check verify ui rework and style guide revamp`
 - [x] Test it: `/test ui rework and style guide revamp`
-- [ ] Review it (fresh model): `/check review ui rework and style guide revamp`
+- [x] Review it (fresh model): `/check review ui rework and style guide revamp`
 - [ ] Document it: `/document ui rework and style guide revamp`
       Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · code in `design.md`, `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
 

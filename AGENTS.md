@@ -71,7 +71,7 @@ This is the public website for the United Congregation of Yisra'Yah, a temple re
 - A value that needs alpha is a token, not a role, because a ladder step carries no alpha; `--scrim` (the dim layer behind the narrow screen menu) is the current one, and a style block never writes an `rgb()` of its own
 - The theme choice lives on the member's device under the `localStorage` key `ucoy-theme`, applied as `data-theme` on `html` before the first paint; the site still sets no cookies
 - Hebrew direction is handled in `src/styles/prose.css` alone: a phrase inside an English sentence carries `dir="auto"` on a span, a full passage is a block with `lang="he"` and `dir="rtl"`; pages carry no direction rules of their own
-- Hebrew text and transliterations in prose use the Hebrew color role and inherit the surrounding typeface; Latin transliterations carry `lang="he-Latn" dir="auto"`
+- Hebrew text and transliterations inherit the surrounding typeface and color unless a page marks selected text with `hebrew-accent`, which applies the Hebrew color role; Latin transliterations carry `lang="he-Latn" dir="auto"`
 - An inline Hebrew span must stay on the same line as the English text around it, with no blank line before it. Prettier treats a tag that starts a line as an HTML block and separates it again on the next format run, which makes MDX open a paragraph and strands the phrase on its own line. The written file looks right either way, so this is caught in the built HTML
 - Content files are LF. A file added on Windows with CRLF endings makes the suite's front matter parser read the file as one long line, and every assertion against it fails
 - Offline is a core promise: the site works on a phone with no internet
