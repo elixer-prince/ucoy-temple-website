@@ -166,8 +166,8 @@ describe('feature 7: the page owns no direction rule of its own', () => {
   it('marks the Hebrew name as a right to left block, not an inline span', () => {
     // The regression: a span lets MDX put a paragraph inside it, which is
     // invalid HTML and loses the block styling from prose.css.
-    expect(page).toContain('lang="he" dir="rtl"')
-    expect(page).not.toMatch(/<span[^>]*lang="he"/)
+    expect(page).toContain('<p class="portion-name-he" lang="he" dir="rtl">')
+    expect(page).not.toMatch(/<span[^>]*class="portion-name-he"/)
   })
 
   it('carries no direction rule, so prose.css keeps owning direction', () => {
@@ -175,8 +175,14 @@ describe('feature 7: the page owns no direction rule of its own', () => {
     expect(page).not.toMatch(/text-align:\s*right/)
   })
 
-  it('marks the Hebrew date inside English as a dir auto span', () => {
-    expect(page).toContain('<span dir="auto">{portion.hebrewDateHe}</span>')
+  it('marks the Hebrew date inside English for shared Hebrew styling', () => {
+    expect(page).toMatch(/<span lang="he" dir="auto">\s*\{portion\.hebrewDateHe\}\s*<\/span>/)
+  })
+
+  it('keeps portion display labels in the text color', () => {
+    expect(page).toMatch(
+      /\.portion-teaching h2 \[lang='he-Latn'\],\s*\.prose \.coming-name\[lang='he-Latn'\]\s*\{\s*color:\s*var\(--color-text\);?\s*\}/
+    )
   })
 
   it('names no token value as a raw literal in its style block', () => {
@@ -195,25 +201,28 @@ describe('feature 24: the portion page keeps the same ground rules', () => {
   // because a second page is exactly where a convention gets quietly dropped.
 
   it('marks the Hebrew name as a right to left block, not an inline span', () => {
-    expect(portionPage).toContain('lang="he" dir="rtl"')
-    expect(portionPage).not.toMatch(/<span[^>]*lang="he"/)
+    expect(portionPage).toContain('<p class="portion-name-he" lang="he" dir="rtl">')
+    expect(portionPage).not.toMatch(/<span[^>]*class="portion-name-he"/)
   })
 
-  it('marks the Hebrew dates inside English as dir auto spans', () => {
+  it('marks the dates inside English with their respective language tags', () => {
     expect(portionPage).toContain('<span dir="auto">{referenceDate}</span>')
-    expect(portionPage).toContain('<span dir="auto">{portion.hebrewDateHe}</span>')
-  })
-
-  it('keeps the transliterated portion heading in the text color', () => {
     expect(portionPage).toMatch(
-      /\.portion-header h1 \[lang='he-Latn'\]\s*\{\s*color:\s*var\(--color-text\)/
+      /<span lang="he" dir="auto">\s*\{portion\.hebrewDateHe\}\s*<\/span>/
     )
   })
 
-  it('keeps the reference date in the text color', () => {
+  it('keeps the main portion heading in the text color', () => {
     expect(portionPage).toMatch(
-      /\.reference-note span\[dir='auto'\]\s*\{\s*color:\s*var\(--color-text\)/
+      /\.portion-header h1 \[lang='he-Latn'\]\s*\{\s*color:\s*var\(--color-text\);?\s*\}/
     )
+  })
+
+  it('lets the Hebrew language tag color the Hebrew date', () => {
+    expect(portionPage).toMatch(
+      /<span lang="he" dir="auto">\s*\{portion\.hebrewDateHe\}\s*<\/span>/
+    )
+    expect(portionPage).not.toMatch(/\.reference-note span\[dir='auto'\]/)
   })
 
   it('carries no direction rule, so prose.css keeps owning direction', () => {

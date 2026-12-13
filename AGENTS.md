@@ -65,13 +65,13 @@ This is the public website for the United Congregation of Yisra'Yah, a temple re
 - A PDF lives under `public/pdfs/` and is linked through its resource page (`/resources/<slug>`), never by its `public/` path
 - No accounts, no sign in, no cookies. Analytics are privacy friendly via PostHog with session recording disabled
 - The contact form sends to one site config value that holds the temple's email address
-- Fonts come from the installed `@fontsource/roboto` and `@fontsource/oswald` packages and are served from this site, never from a third party at runtime, so the build needs no network access for fonts
-- Every colour, type, spacing, and radius value a stylesheet or style block uses is a token from `src/styles/tokens.css`; a raw hex, `rgb`, `rgba`, `hsl`, `hsla`, `px`, or `rem` literal anywhere else under `src/` fails the literal scan in `npm run test`
+- Fonts come from the installed `@fontsource/roboto` and `@fontsource/oswald` packages and are served from this site, never from a third party at runtime, so the build needs no network access for fonts; Astro's `Font` component emits `--font-sans` and `--font-display` in the shared layout and offline page
+- Every colour, type size, spacing, and radius value a stylesheet or style block uses is a token from `src/styles/tokens.css`; Astro emits the font family variables from `astro.config.mjs`; a raw hex, `rgb`, `rgba`, `hsl`, `hsla`, `px`, or `rem` literal anywhere else under `src/` fails the literal scan in `npm run test`
 - Styles name token roles only, never a ladder step like `--color-royal-gold-600`; restyling the temple's palette means editing ladder steps in `tokens.css` and nothing else
 - A value that needs alpha is a token, not a role, because a ladder step carries no alpha; `--scrim` (the dim layer behind the narrow screen menu) is the current one, and a style block never writes an `rgb()` of its own
 - The theme choice lives on the member's device under the `localStorage` key `ucoy-theme`, applied as `data-theme` on `html` before the first paint; the site still sets no cookies
-- Hebrew direction is handled in `src/styles/prose.css` alone: a phrase inside an English sentence carries `dir="auto"` on a span, a full passage is a block with `lang="he"` and `dir="rtl"`; pages carry no direction rules of their own
-- Hebrew text and transliterations inherit the surrounding typeface and color unless a page marks selected text with `hebrew-accent`, which applies the Hebrew color role; Latin transliterations carry `lang="he-Latn" dir="auto"`
+- Hebrew direction and color are handled in `src/styles/prose.css` alone: inline phrases carry `dir="auto"` and the appropriate `lang` value, while full passages carry `lang="he"` and `dir="rtl"`; pages carry no direction or color rules of their own
+- Hebrew script uses `lang="he"` and transliterations use `lang="he-Latn" dir="auto"`; both automatically use the Hebrew color role
 - An inline Hebrew span must stay on the same line as the English text around it, with no blank line before it. Prettier treats a tag that starts a line as an HTML block and separates it again on the next format run, which makes MDX open a paragraph and strands the phrase on its own line. The written file looks right either way, so this is caught in the built HTML
 - Content files are LF. A file added on Windows with CRLF endings makes the suite's front matter parser read the file as one long line, and every assertion against it fails
 - Offline is a core promise: the site works on a phone with no internet
@@ -95,7 +95,7 @@ ESLint 10 flat config plus Prettier 3 with the Astro plugin.
 - `eslint.config.js` — flat config: JavaScript recommended, TypeScript ESLint recommended, Astro plugin recommended, Prettier absorbs all formatting rules. ESLint covers `.js`, `.mjs`, `.ts`, and `.astro`; `.mdx` is formatted but not linted. Node globals are scoped to `astro.config.mjs` and to `scripts/**/*.mjs`, and service worker globals to `public/sw.js`
 - `.prettierrc` — no semicolons, single quotes, no trailing commas, print width 100, LF line endings, 2-space indent
 - `.editorconfig` — 2-space indent, LF, UTF-8, trim trailing whitespace, final newline on text files (root = true)
-- `.lintstagedrc.json` — Prettier on `{ts,tsx,mjs,cjs,js,json,md,mdx}`, Prettier + ESLint fix on `*.astro`
+- `.lintstagedrc.json` — Prettier on `{ts,tsx,mjs,cjs,js,json,md,mdx}`, ESLint fix on `{ts,tsx,mjs,cjs,js}`, Prettier + ESLint fix on `*.astro`
 - `.prettierignore` — Prettier reads `.gitignore` by default, so build output is already skipped; this file adds what `.gitignore` cannot cover, namely the vendored skills in `.agents/`, the `.continue`, `.windsurf` and `.cline` config dirs, husky's generated `.husky/_/` shims, `.tmp-*` scratch files, `package-lock.json`, and `wrangler.toml` (no TOML parser is installed). Keep `.agents/` out of every check: it is 99 pinned files that no one edits by hand
 
 Pre-commit: husky runs lint-staged on every commit. The hook runs `npx lint-staged`.

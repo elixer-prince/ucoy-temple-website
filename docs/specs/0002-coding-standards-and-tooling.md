@@ -23,7 +23,8 @@ Prettier reads `.gitignore` by default, so build output (`dist/`, `.astro/`) and
 ### Pre-commit
 
 - Husky + lint-staged run on every commit.
-- `*.{ts,tsx,mjs,cjs,js,json,md}` → Prettier write.
+- `*.{ts,tsx,mjs,cjs,js,json,md,mdx}` → Prettier write.
+- `*.{ts,tsx,mjs,cjs,js}` → ESLint fix.
 - `*.astro` → Prettier write then ESLint fix.
 
 ### Type strictness

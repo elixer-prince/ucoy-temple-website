@@ -313,16 +313,11 @@ describe('AC-2 roles', () => {
 })
 
 describe('Hebrew text color', () => {
-  it('uses the Hebrew role for script and Latin transliteration', () => {
-    expect(prose).toMatch(/\.prose span\[dir='auto'\] \{[^}]*color: var\(--color-hebrew\)/s)
-    expect(prose).toMatch(/\.prose \[lang='he'\]\[dir='rtl'\] \{[^}]*color: var\(--color-hebrew\)/s)
+  it('applies the Hebrew role to tagged script and transliteration throughout prose', () => {
     expect(prose).toMatch(
-      /\.prose \[lang='he'\]\[dir='rtl'\] :where\(\*\) \{[^}]*color: var\(--color-hebrew\)/s
+      /\[lang='he'\],[\s\S]*?\[lang='he-Latn'\],[\s\S]*?\.prose \[lang='he'\],[\s\S]*?\.prose \[lang='he-Latn'\],[\s\S]*?color:\s*var\(--color-hebrew\)/s
     )
-    expect(prose).toMatch(/\.prose \[lang='he-Latn'\] \{[^}]*color: var\(--color-hebrew\)/s)
-    expect(prose).toMatch(
-      /\.prose \[lang='he-Latn'\] :where\(\*\) \{[^}]*color: var\(--color-hebrew\)/s
-    )
+    expect(prose).not.toContain('.hebrew-accent')
   })
 
   it('lets Hebrew script and transliteration inherit their surrounding font', () => {

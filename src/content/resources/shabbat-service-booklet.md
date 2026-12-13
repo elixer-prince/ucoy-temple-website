@@ -11,4 +11,3 @@ prayers, the Shema and its blessings, the Torah blessings, and the closing
 prayers in Hebrew with an English translation alongside.
 
 Print it, or keep it on your phone to follow along in the sanctuary.
-

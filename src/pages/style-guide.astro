@@ -267,21 +267,23 @@ const focusPreviewStyle = `outline: var(--focus-width) solid var(--color-focus);
           <h3>Hebrew phrase</h3>
           <p>
             A phrase remains on its English line:{' '}
-            <span class="hebrew-accent" dir="auto">
+            <span lang="he" dir="auto">
               שלום
             </span>{' '}
-            continues here. A transliteration uses the same intentional accent:{' '}
-            <span class="hebrew-accent" lang="he-Latn" dir="auto">
+            continues here. A transliteration uses the same Hebrew color:{' '}
+            <span lang="he-Latn" dir="auto">
               Shalom
             </span>
             .
           </p>
-          <p>Language tags set direction, not color.</p>
-          <code>class="hebrew-accent"</code>
+          <p>Language tags set direction and the Hebrew color.</p>
+          <code>lang="he" or lang="he-Latn"</code>
         </article>
-        <article class="type-sample" style={sampleCardStyle} lang="he" dir="rtl">
+        <article class="type-sample" style={sampleCardStyle}>
           <h3>Hebrew passage</h3>
-          <p>פרשת השבוע נקראת בשבת בבוקר, והקהילה כולה מוזמנת להשתתף.</p>
+          <p lang="he" dir="rtl">
+            פרשת השבוע נקראת בשבת בבוקר, והקהילה כולה מוזמנת להשתתף.
+          </p>
           <code>lang="he" dir="rtl"</code>
         </article>
       </div>

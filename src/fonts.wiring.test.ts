@@ -17,6 +17,9 @@ const astroConfig = readFileSync(join(root, 'astro.config.mjs'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   dependencies?: Record<string, string>
 }
+const layout = readFileSync(join(root, 'src/layouts/Layout.astro'), 'utf8')
+const offline = readFileSync(join(root, 'src/pages/offline.astro'), 'utf8')
+const tokensCss = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8')
 
 const families = [
   { slug: 'roboto', weights: [400, 500, 700] },
@@ -52,5 +55,53 @@ describe('fonts come from installed packages', () => {
         }
       }
     }
+  })
+})
+
+describe('Font component tags load the faces on every page', () => {
+  // Spec 0016 AC-1 and AC-3: each page renders exactly these two Font tags,
+  // with preloads limited to Roboto latin 400 and Oswald latin 700.
+  const robotoTag =
+    "<Font cssVariable=\"--font-sans\" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />"
+  const oswaldTag =
+    "<Font cssVariable=\"--font-display\" preload={[{ weight: 700, style: 'normal', subset: 'latin' }]} />"
+
+  it('renders the agreed Font tags in the layout', () => {
+    expect(layout).toContain(robotoTag)
+    expect(layout).toContain(oswaldTag)
+  })
+
+  it('renders the agreed Font tags in the offline page', () => {
+    expect(offline).toContain(robotoTag)
+    expect(offline).toContain(oswaldTag)
+  })
+
+  it('imports the Font component from astro:assets', () => {
+    expect(layout).toContain("import { Font } from 'astro:assets'")
+    expect(offline).toContain("import { Font } from 'astro:assets'")
+  })
+})
+
+describe('Astro owns the font variables', () => {
+  it('registers --font-sans and --font-display in the config', () => {
+    expect(astroConfig).toContain("cssVariable: '--font-sans'")
+    expect(astroConfig).toContain("cssVariable: '--font-display'")
+  })
+
+  it('no longer registers --font-serif anywhere', () => {
+    expect(astroConfig).not.toContain('--font-serif')
+  })
+
+  it('sets optimizedFallbacks on both family entries', () => {
+    expect(astroConfig.match(/optimizedFallbacks: true/g)?.length).toBe(2)
+  })
+
+  it('carries a subset name on each local variant', () => {
+    expect(astroConfig).toContain('meta: { subset }')
+  })
+
+  it('tokens.css defines neither font stack any more', () => {
+    expect(tokensCss).not.toContain('--font-sans:')
+    expect(tokensCss).not.toContain('--font-display:')
   })
 })

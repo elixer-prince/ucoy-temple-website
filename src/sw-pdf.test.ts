@@ -14,10 +14,15 @@
  *   AC-5: The PDF cache is separate from the shell cache.
  */
 import { describe, it, expect } from 'vitest'
-import { FakeCache, FakeResponse, createWorker, requestThrough } from './worker-sandbox'
+import {
+  FakeCache,
+  FakeResponse,
+  createWorker,
+  requestThrough,
+  type SandboxRequest
+} from './worker-sandbox'
 
 const PDF_URL = 'https://ucoy.example/pdfs/shabbat-service-booklet.pdf'
-const PDF_PATH = '/pdfs/shabbat-service-booklet.pdf'
 
 /** No connection: every fetch the worker makes fails. */
 async function networkGone(): Promise<FakeResponse> {
@@ -27,7 +32,7 @@ async function networkGone(): Promise<FakeResponse> {
 /** Runs one PDF request through a fresh worker and returns its answer. */
 function fetchPdf(options: {
   pdfs?: FakeCache
-  fetch?: (req: any) => Promise<FakeResponse>
+  fetch?: (req: SandboxRequest) => Promise<FakeResponse>
 }): Promise<FakeResponse> {
   const pdfs = options.pdfs ?? new FakeCache()
   const fetchFn = options.fetch ?? networkGone

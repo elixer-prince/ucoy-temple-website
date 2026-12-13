@@ -2,8 +2,8 @@
  *
  * Applied with class prose around rendered markdown and MDX bodies.
  * Only role names, text tokens, space tokens, and shape tokens appear here.
- * Hebrew direction comes from language and direction attributes. Color is
- * contextual, so `.hebrew-accent` opts selected text into the Hebrew role.
+ * Hebrew direction and color come from language and direction attributes.
+ * Hebrew script and transliteration both use the Hebrew color role.
  */
 
 .prose {
@@ -140,10 +140,20 @@
   unicode-bidi: plaintext;
 }
 
-/* Apply red only when the page marks Hebrew text as an intentional accent. */
-.prose .hebrew-accent,
-.prose .hebrew-accent :where(*) {
+/* Hebrew script and transliteration use the same role everywhere. */
+[lang='he'],
+[lang='he-Latn'],
+.prose [lang='he'],
+.prose [lang='he-Latn'],
+.prose [lang='he'] :where(*),
+.prose [lang='he-Latn'] :where(*) {
   color: var(--color-hebrew);
+}
+
+/* Controls keep their own foreground, including any language tagged text. */
+.prose .button [lang='he'],
+.prose .button [lang='he-Latn'] {
+  color: var(--color-on-accent);
 }
 
 .prose [lang='he'][dir='rtl']:where(ul, ol) {

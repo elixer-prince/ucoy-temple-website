@@ -11,6 +11,7 @@
  * from the menu so no one reaches it while online.
  */
 import '@styles/tokens.css'
+import { Font } from 'astro:assets'
 ---
 
 <!doctype html>
@@ -20,6 +21,13 @@ import '@styles/tokens.css'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>No connection</title>
+    <!-- Font faces: the same two Font tags as the shared layout, so the
+         offline page renders the same faces (spec 0016). -->
+    <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+    <Font
+      cssVariable="--font-display"
+      preload={[{ weight: 700, style: 'normal', subset: 'latin' }]}
+    />
     <script is:inline>
       try {
         const saved = localStorage.getItem('ucoy-theme')

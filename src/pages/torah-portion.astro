@@ -71,17 +71,20 @@ function shortDate(date: Date): string {
       <header class="portion-header">
         <h1>This Week's Torah Portion</h1>
         <p class="portion-when text-muted">
-          Read on {shabbatLong} · <span dir="auto">{portion.hebrewDateHe}</span>
+          Read on {shabbatLong} ·{' '}
+          <span lang="he" dir="auto">
+            {portion.hebrewDateHe}
+          </span>
         </p>
       </header>
 
       <!-- The portion name, in both scripts. The Hebrew is a block so it takes
            the right to left treatment from prose.css (spec 0004, AC-7). -->
       <div class="portion-name">
-        <p class="portion-name-he hebrew-accent" lang="he" dir="rtl">
+        <p class="portion-name-he" lang="he" dir="rtl">
           {portion.nameHe}
         </p>
-        <p class="portion-name-en hebrew-accent" lang="he-Latn" dir="auto">
+        <p class="portion-name-en" lang="he-Latn" dir="auto">
           {portion.nameEn}
         </p>
         {portion.summary && <p class="portion-summary text-muted">{portion.summary}</p>}
@@ -220,6 +223,11 @@ function shortDate(date: Date): string {
 
   .portion-teaching .button {
     gap: var(--space-3xs);
+  }
+
+  .portion-teaching h2 [lang='he-Latn'],
+  .prose .coming-name[lang='he-Latn'] {
+    color: var(--color-text);
   }
 
   .haftarah-summary {

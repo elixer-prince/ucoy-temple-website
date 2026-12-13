@@ -5,6 +5,7 @@
  */
 import { SITE_CONFIG } from '@/config/site'
 import { ClientRouter } from 'astro:transitions'
+import { Font } from 'astro:assets'
 import Header from '@components/Header.astro'
 import Footer from '@components/Footer.astro'
 import Sidebar from '@components/Sidebar.astro'
@@ -62,6 +63,13 @@ const hasBanner = Astro.slots.has('banner')
 
     <!-- PWA manifest: makes the site installable to a phone home screen. -->
     <link rel="manifest" href="/manifest.json" />
+
+    <!-- Font faces: the Astro Font component writes the @font-face rules
+         and defines the --font-sans and --font-display variables from the
+         config (spec 0016). Preloads are limited to the body file (Roboto
+         400, latin) and the heading file (Oswald 700, latin). -->
+    <Font cssVariable="--font-sans" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-display" preload={[{ subset: 'latin' }]} />
 
     <!-- Theme colour follows the canvas role in each mode. -->
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5" />

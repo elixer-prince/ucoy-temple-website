@@ -384,11 +384,14 @@ A pass over the whole look once the features have landed, using the extra materi
   - [x] Apply the proven system across all routes, preserving structure and behavior (AC-3, AC-4, AC-6)
   - [x] Rebuild the style guide and align local brand and install graphics (AC-5, AC-7, AC-8)
   - [ ] Complete accessibility, offline, and project verification (AC-4, AC-6, AC-8, AC-9, AC-10)
+  - [x] Move font variable ownership to Astro per spec 0016 (AC-2, AC-4)
+  - [x] Load Roboto and Oswald on every page and the offline page per spec 0016 (AC-1, AC-3)
+  - [ ] Guard and verify font loading per spec 0016 (AC-5, AC-6, AC-7, AC-8, AC-9)
 - [ ] Verify it: `/check verify ui rework and style guide revamp`
 - [x] Test it: `/test ui rework and style guide revamp`
 - [x] Review it (fresh model): `/check review ui rework and style guide revamp`
-- [ ] Document it: `/document ui rework and style guide revamp`
-      Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · code in `design.md`, `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
+- [x] Document it: `/document ui rework and style guide revamp`
+      Spec [0015](../specs/0015-ui-rework-style-guide/index.md) · Spec [0016](../specs/0016-load-shipped-fonts-on-pages.md) · code in `design.md`, `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `public/`
 
 ### 23. Hebrew body face · planned · needs a decision
 
