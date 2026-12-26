@@ -26,6 +26,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 11  | Temple information & contact                  | Slice 3    | done        |
 | 21  | Exact palette from the current site           | Slice 3    | done        |
 | 12  | Holy Days calendar                            | Slice 4    | done        |
+| 28  | Upcoming events from the temple calendar      | Slice 4    | in-progress |
 | 13  | Site search                                   | Slice 4    | done        |
 | 14  | Product analytics                             | Slice 4    | done        |
 | 15  | SEO, metadata & performance                   | Slice 4    | done        |
@@ -298,6 +299,23 @@ The fixed holy days are computed at build time from the Hebrew calendar with `@h
   - `src/lib/holy-days.test.ts` pins the 5787 list, the Hebrew names, the `/shabbatonim/` links, and the excluded Erev and intermediate days
     Spec [0009](../specs/0009-holy-days-calendar.md) · code in `src/lib/holy-days.ts`, `src/pages/holy-days.astro`
 
+### 28. Upcoming events from the temple calendar · in-progress
+
+Show upcoming events on the home page from the temple's Proton Calendar feed. A scheduled rebuild updates the static list, which stays available offline and shows a quiet notice when no feed is configured.
+**Done when:** the home page shows upcoming events in the temple's local time, removes cancelled events, handles all day items correctly, refreshes on its scheduled rebuild, and keeps building without a configured feed.
+
+- [x] Ratify the calendar approach (spec): `/architect upcoming events calendar`
+- [ ] Build it: `/develop upcoming events calendar`
+  - [ ] Correct Jamaica date handling and render public event details with expandable descriptions and clear weekly freshness (AC-1, AC-2, AC-3, AC-4, AC-5, AC-6)
+  - [ ] Complete feed retry, error notices, and timezone validation (AC-8, AC-9, AC-10, AC-11)
+  - [ ] Fix and verify the scheduled Cloudflare deployment through completion (AC-7)
+  - [ ] Activate and verify the Proton feed when public sharing becomes available (AC-4, AC-12)
+- [ ] Verify it: `/check verify upcoming events calendar`
+- [ ] Test it: `/test upcoming events calendar`
+- [ ] Review it (fresh model): `/check review upcoming events calendar`
+- [ ] Document it: `/document upcoming events calendar`
+      Spec [0007](../specs/0007-upcoming-events-proton-calendar.md) · code in `src/lib/calendar-events.ts`, `src/pages/index.astro`, `.github/workflows/weekly-rebuild.yaml`; tests in `src/lib/calendar-events.test.ts`
+
 ### 13. Site search · done
 
 Find any service, Holy Day, or resource from any page.
@@ -386,7 +404,7 @@ A pass over the whole look once the features have landed, using the extra materi
   - [ ] Complete accessibility, offline, and project verification (AC-4, AC-6, AC-8, AC-9, AC-10)
   - [x] Move font variable ownership to Astro per spec 0016 (AC-2, AC-4)
   - [x] Load Roboto and Oswald on every page and the offline page per spec 0016 (AC-1, AC-3)
-  - [ ] Guard and verify font loading per spec 0016 (AC-5, AC-6, AC-7, AC-8, AC-9)
+  - [ ] Settle Roboto 600 style requests, then guard and verify font loading per spec 0016 (AC-5, AC-6, AC-7, AC-8, AC-9)
 - [ ] Verify it: `/check verify ui rework and style guide revamp`
 - [x] Test it: `/test ui rework and style guide revamp`
 - [x] Review it (fresh model): `/check review ui rework and style guide revamp`
