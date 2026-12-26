@@ -3,8 +3,7 @@ name: Weekly Cloudflare Pages Rebuild
 on:
   schedule:
     # Runs at 05:00 UTC every Sunday. GitHub Actions cron runs in UTC.
-    # This is early Sunday morning in the temple's timezone America/New_York
-    # midnight in winter, 1 a.m. in summer before Sunday services.
+    # This is midnight Sunday in the temple's timezone America/Jamaica.
     # It refreshes the upcoming events list so members see it on Sunday.
     - cron: '0 5 * * 0'
   workflow_dispatch:
@@ -16,26 +15,107 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Cloudflare Pages deploy
+      - name: Trigger and wait for Cloudflare Pages deploy
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_PROJECT_NAME: ${{ vars.CF_PROJECT_NAME }}
         run: |
-          response=$(curl -sS --fail-with-body --max-time 30 \
-            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/pages/projects/${CF_PROJECT_NAME}/deployments" \
-            -H "Authorization: Bearer ${CF_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            -d '{}') || {
-            echo "Cloudflare deploy request failed with HTTP error" >&2
-            printf '%s\n' "$response" >&2 || true
-            exit 1
-          }
-          success=$(printf '%s' "$response" | jq -r '.success')
-          if [ "$success" != "true" ]; then
-            echo "Cloudflare deploy was not accepted (success is not true):" >&2
-            printf '%s\n' "$response" | jq -r '.errors[]? | "  - \(.message // .code)"' >&2 || true
-            printf '%s\n' "$response" | jq -r '.messages[]? | "  - \(.)"' >&2 || true
+          set -euo pipefail
+
+          if [[ -z "${CF_ACCOUNT_ID:-}" ]]; then
+            echo "Required GitHub Actions secret CF_ACCOUNT_ID is missing or empty" >&2
             exit 1
           fi
-          echo "Cloudflare deploy triggered"
+          if [[ -z "${CF_API_TOKEN:-}" ]]; then
+            echo "Required GitHub Actions secret CF_API_TOKEN is missing or empty" >&2
+            exit 1
+          fi
+          if [[ -z "${CF_PROJECT_NAME:-}" ]]; then
+            echo "Required GitHub Actions variable CF_PROJECT_NAME is missing or empty" >&2
+            exit 1
+          fi
+
+          deployments_url="https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/pages/projects/${CF_PROJECT_NAME}/deployments"
+
+          report_cloudflare_errors() {
+            jq -r '.errors[]? | "  - \(.message // .code)"' <<< "$1" >&2 || true
+            jq -r '.messages[]? | "  - \(.)"' <<< "$1" >&2 || true
+          }
+
+          trigger_response=$(curl -sS --fail-with-body --max-time 30 \
+            "$deployments_url" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            -F "commit_dirty=false") || {
+            echo "Cloudflare deploy request failed with HTTP error" >&2
+            printf '%s\n' "${trigger_response:-No response body returned.}" >&2
+            exit 1
+          }
+
+          success=$(jq -r '.success // false' <<< "$trigger_response" 2>/dev/null || printf 'false')
+          if [[ "$success" != "true" ]]; then
+            echo "Cloudflare deploy was not accepted (success is not true):" >&2
+            report_cloudflare_errors "$trigger_response"
+            exit 1
+          fi
+
+          deployment_id=$(jq -r '.result.id // empty' <<< "$trigger_response" 2>/dev/null || true)
+          if [[ -z "$deployment_id" ]]; then
+            echo "Cloudflare accepted the deploy request but returned no deployment ID" >&2
+            report_cloudflare_errors "$trigger_response"
+            exit 1
+          fi
+          echo "Cloudflare deployment ${deployment_id} triggered"
+
+          deadline=$((SECONDS + 600))
+          while (( SECONDS < deadline )); do
+            remaining=$((deadline - SECONDS))
+            status_response=$(curl -sS --fail-with-body --max-time "$remaining" \
+              "${deployments_url}/${deployment_id}" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}") || {
+              echo "Cloudflare deployment status request failed" >&2
+              printf '%s\n' "${status_response:-No response body returned.}" >&2
+              exit 1
+            }
+
+            success=$(jq -r '.success // false' <<< "$status_response" 2>/dev/null || printf 'false')
+            if [[ "$success" != "true" ]]; then
+              echo "Cloudflare deployment status request was not successful" >&2
+              report_cloudflare_errors "$status_response"
+              exit 1
+            fi
+
+            status=$(jq -r '.result.latest_stage.status // empty' <<< "$status_response")
+            case "$status" in
+              success)
+                echo "Cloudflare deployment ${deployment_id} completed successfully"
+                exit 0
+                ;;
+              failure|canceled)
+                echo "Cloudflare deployment ${deployment_id} ended with status: ${status}" >&2
+                jq -r '.result.latest_stage | "  Stage: \(.name // "unknown") (\(.status))"' \
+                  <<< "$status_response" >&2 || true
+                report_cloudflare_errors "$status_response"
+                exit 1
+                ;;
+              active|idle)
+                echo "Cloudflare deployment is ${status}; checking again in 15 seconds"
+                ;;
+              *)
+                echo "Cloudflare returned an unrecognized deployment status: ${status:-missing}" >&2
+                exit 1
+                ;;
+            esac
+
+            remaining=$((deadline - SECONDS))
+            if (( remaining <= 0 )); then
+              break
+            elif (( remaining < 15 )); then
+              sleep "$remaining"
+            else
+              sleep 15
+            fi
+          done
+
+          echo "Cloudflare deployment ${deployment_id} did not finish within 10 minutes" >&2
+          exit 1
